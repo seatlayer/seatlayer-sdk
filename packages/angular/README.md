@@ -53,6 +53,30 @@ npm install @seatlayer/angular
 
 The component is **standalone**: import it directly, no NgModule needed.
 
+## Upgrading to 1.1.0
+
+Nothing needs a code change. What a buyer may now see:
+
+- **A Season hold this buyer session may not read no longer stops the map.**
+  With `initialOperationId` or `restoreOperation()`, an operation of another
+  buyer session (for example after your token server minted a new one) or an
+  unknown id now restores nothing: `restoreOperation()` resolves `null`, the
+  error callback gets code `season_operation_not_found`, and the Season opens
+  as if no id were given. Before, the map failed to load. The other session's
+  hold is not released; it runs out on its own clock.
+- **A second tap on a table in the cart asks first.** A whole or party table
+  already in the cart now opens the Remove card a held table gets, as a single
+  seat does: Remove takes it out, Cancel keeps it with its guest count. With
+  `confirmSelection` off it goes at once, as a seat does. A card about a table
+  rings every chair of it.
+- **The seat card through a phone turn.** While a seat card is open, turning
+  the phone keeps the seat's zoom and the seat on the map, and a card that
+  stands over its seat stays whole on screen.
+- **A standing area takes its category's colour** on the map, as its legend
+  dot does.
+- **One version of the SDK.** If your app also installs `@seatlayer/js`
+  itself, move it to 1.1.0 as well.
+
 ## Upgrading to 1.0.9
 
 Nothing needs a code change. What a buyer may now see:

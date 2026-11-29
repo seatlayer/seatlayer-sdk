@@ -54,6 +54,34 @@ selects and **holds**, and your trusted server **books** the hold.
 npm install @seatlayer/react
 ```
 
+## Upgrading to 1.1.0
+
+Nothing needs a code change. What a buyer may now see:
+
+- **A Season hold this buyer session may not read no longer stops the map.**
+  With `initialOperationId` or `restoreOperation()`, an operation of another
+  buyer session (for example after your token server minted a new one) or an
+  unknown id now restores nothing: `restoreOperation()` resolves `null`, the
+  error callback gets code `season_operation_not_found`, and the Season opens
+  as if no id were given. Before, the map failed to load. The other session's
+  hold is not released; it runs out on its own clock.
+- **A second tap on a table in the cart asks first.** A whole or party table
+  already in the cart now opens the Remove card a held table gets, as a single
+  seat does: Remove takes it out, Cancel keeps it with its guest count. With
+  `confirmSelection` off it goes at once, as a seat does. A card about a table
+  rings every chair of it.
+- **The seat card through a phone turn.** While a seat card is open, turning
+  the phone keeps the seat's zoom and the seat on the map, and a card that
+  stands over its seat stays whole on screen.
+- **A standing area takes its category's colour** on the map, as its legend
+  dot does.
+- **New, opt-in: `locale`** on `SeatManager` (the Control room in `'fr'`,
+  `'bg'`, `'de'`, `'es'` or `'tr'`) and on `EmbeddedDesigner` (the Designer and
+  its loading and error screens). Changing it rebuilds the board or reopens the
+  Designer. Without it, nothing changes.
+- **One version of the SDK.** If your app also installs `@seatlayer/js`
+  itself, move it to 1.1.0 as well.
+
 ## Upgrading to 1.0.9
 
 Nothing needs a code change. What a buyer may now see:
@@ -749,6 +777,7 @@ with cause-specific copy. The skeleton honors `prefers-reduced-motion`.
 | --- | --- | --- | --- |
 | `showLoadingState` | `boolean?` | `true` | Render the built-in skeleton and error card. Set `false` to supply your own chrome. |
 | `loadingTimeoutMs` | `number?` | `20000` | Show the error card if `ready` never arrives within this window. |
+| `locale` | `string?` | — | The organiser's language (`'fr'`) for the Designer and these screens. Changing it reopens the Designer. |
 | `onRequestRelaunch` | `() => void` | none | Called by **"Try again"** _and_ by automatic renewal (below). Mint a fresh session and set a new `designerUrl` (which recreates the iframe and returns to loading). When omitted, "Try again" reloads the current URL. |
 | `autoRenewSession` | `boolean?` | `true`¹ | Silently renew the session before it expires and auto-recover once if an expiry error slips through. ¹Defaults `true` only when `onRequestRelaunch` is provided; a no-op without it. Set `false` for fully manual "Try again". |
 

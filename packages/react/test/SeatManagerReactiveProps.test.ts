@@ -339,4 +339,18 @@ describe('SeatManager reactive props', () => {
     expect(instances[0]!.setClosedObjects).toHaveBeenCalledWith(['H-1', 'H-2']);
     expect(instances[0]!.setChannelSeats).toHaveBeenCalledWith(words);
   });
+
+  it('passes locale to the cockpit and rebuilds it when the language changes', async () => {
+    const { SeatManager } = await import('../src/SeatManager');
+    await act(async () => {
+      root.render(createElement(SeatManager, { eventKey: 'ev_1', token: 'mse_one', locale: 'fr' }));
+    });
+    expect(instances[0]!.options.locale).toBe('fr');
+
+    await act(async () => {
+      root.render(createElement(SeatManager, { eventKey: 'ev_1', token: 'mse_one', locale: 'en' }));
+    });
+    expect(instances).toHaveLength(2);
+    expect(instances[1]!.options.locale).toBe('en');
+  });
 });

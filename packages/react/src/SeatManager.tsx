@@ -123,7 +123,7 @@ export interface SeatManagerProps extends Omit<SeatManagerOptions, 'container'> 
  * React wrapper around the framework-agnostic {@link CoreSeatManager}. Give the
  * wrapping div a size (it fills its box — a war-room board wants a big one) and
  * the manager lays out the live map + KPI bar + rails inside it. Rebuilt only
- * when the event identity / apiBase changes. Tokens, declared capabilities,
+ * when the event identity / apiBase or the language (`locale`) changes. Tokens, declared capabilities,
  * theme, fallback currency, background liveness, and callbacks are updated in
  * place without tearing the board down.
  */
@@ -134,7 +134,7 @@ export const SeatManager = forwardRef<SeatManagerHandle, SeatManagerProps>(
       mode, currency, keepLiveWhileHidden, followLive, capabilities,
       selectedObjects, selectableObjects, unavailableObjectsSelectable,
       unavailableObjects, unavailableObjectsReason, markedObjects, categoryPrices,
-      maxSelectedObjects, numberOfPlacesToSelect, isObjectSelectable, tools, chrome, kpis, timeZone,
+      maxSelectedObjects, numberOfPlacesToSelect, isObjectSelectable, tools, chrome, kpis, timeZone, locale,
     } = props;
 
     const containerRef = useRef<HTMLDivElement | null>(null);
@@ -179,6 +179,7 @@ export const SeatManager = forwardRef<SeatManagerHandle, SeatManagerProps>(
         kpis,
         // The event's clock for every time the room shows. Read once at mount.
         timeZone,
+        locale,
         // "Ask an admin of <organisation>". Read once at mount.
         organizationName: callbacks.current.organizationName,
         // The host's sale facts; updated in place below.
@@ -233,7 +234,7 @@ export const SeatManager = forwardRef<SeatManagerHandle, SeatManagerProps>(
       };
       // Rebuild only on identity change (not on every callback change).
       // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [apiBase, eventKey]);
+    }, [apiBase, eventKey, locale]);
 
     // Rotate credentials without losing camera, selection, realtime state or DOM.
     useEffect(() => {

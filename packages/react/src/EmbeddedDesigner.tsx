@@ -25,6 +25,8 @@ export interface EmbeddedDesignerProps {
   expectedChartId?: string;
   expectedWorkspaceId?: string;
   title?: string;
+  /** The organiser's language, e.g. `'fr'`, for the Designer and its loading and error screens. Changing it reopens the Designer. */
+  locale?: string;
   className?: string;
   style?: CSSProperties;
   iframeClassName?: string;
@@ -109,6 +111,7 @@ export const EmbeddedDesigner = forwardRef<EmbeddedDesignerHandle, EmbeddedDesig
         expectedChartId: props.expectedChartId,
         expectedWorkspaceId: props.expectedWorkspaceId,
         title: props.title,
+        locale: props.locale,
         className: props.iframeClassName,
         style: props.iframeStyle,
         allow: props.allow,
@@ -139,7 +142,7 @@ export const EmbeddedDesigner = forwardRef<EmbeddedDesignerHandle, EmbeddedDesig
       // Session/chart identity changes must recreate the iframe. Sizing and
       // relaunch policy are updated in place below; callbacks are read from refs.
       // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [props.designerUrl, props.expectedChartId, props.expectedWorkspaceId, props.title, props.iframeClassName, props.iframeStyle, props.allow, props.referrerPolicy, props.showLoadingState, props.loadingTimeoutMs, props.autoResize]);
+    }, [props.designerUrl, props.expectedChartId, props.expectedWorkspaceId, props.title, props.locale, props.iframeClassName, props.iframeStyle, props.allow, props.referrerPolicy, props.showLoadingState, props.loadingTimeoutMs, props.autoResize]);
 
     useEffect(() => {
       designerRef.current?.setSizing(props.height, props.minHeight);
