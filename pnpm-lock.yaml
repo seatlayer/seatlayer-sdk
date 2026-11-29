@@ -30,11 +30,11 @@ importers:
   packages/angular:
     dependencies:
       '@seatlayer/core':
-        specifier: 1.1.0
-        version: 1.1.0
+        specifier: 1.1.1
+        version: 1.1.1
       '@seatlayer/js':
-        specifier: 1.1.0
-        version: 1.1.0
+        specifier: 1.1.1
+        version: 1.1.1
       tslib:
         specifier: ^2.8.1
         version: 2.8.1
@@ -67,11 +67,11 @@ importers:
   packages/react:
     dependencies:
       '@seatlayer/core':
-        specifier: 1.1.0
-        version: 1.1.0
+        specifier: 1.1.1
+        version: 1.1.1
       '@seatlayer/js':
-        specifier: 1.1.0
-        version: 1.1.0
+        specifier: 1.1.1
+        version: 1.1.1
     devDependencies:
       '@types/react':
         specifier: ^19.0.0
@@ -95,11 +95,11 @@ importers:
   packages/vue:
     dependencies:
       '@seatlayer/core':
-        specifier: 1.1.0
-        version: 1.1.0
+        specifier: 1.1.1
+        version: 1.1.1
       '@seatlayer/js':
-        specifier: 1.1.0
-        version: 1.1.0
+        specifier: 1.1.1
+        version: 1.1.1
     devDependencies:
       tsup:
         specifier: ^8.5.1
@@ -915,11 +915,11 @@ packages:
     engines: {node: '>=18.0.0', npm: '>=8.0.0'}
     hasBin: true
 
-  '@seatlayer/core@1.1.0':
-    resolution: {integrity: sha512-WZ1LNuBQw5cxeRamBkargrzTkLdhNb5UHls2t0cLRz4niF6argQc4oJSmgvEJcwArUNyfGhZz+DC2hH4eg3A8A==}
+  '@seatlayer/core@1.1.1':
+    resolution: {integrity: sha512-aIj91YriB0I4VEBsdtFLQ+bNhFLNlcngTRazGLad7rK5q0HssLM1I3kRfqYejLh+/ayPBiwUsfkLzlDycjGD0g==}
 
-  '@seatlayer/js@1.1.0':
-    resolution: {integrity: sha512-QBLmn/i8TxubfZgwSg9r9kbsmSHQgYIB+VR8WSXRQwZtzlUIp9V4AusU2PsQ7Zcw/Ruddz+9Wv/iIiitumH7gg==}
+  '@seatlayer/js@1.1.1':
+    resolution: {integrity: sha512-dy6BDhtvvpIZdyBc18o/xCocvHB+CikmXl/6yrRGRNWLyN5QywKD8sGwIDeSK/wOwauRZRUEbUpvQkvzs98w4g==}
 
   '@sindresorhus/is@4.6.0':
     resolution: {integrity: sha512-t09vSN3MdfsyCHoFcTRCH/iUtG7OJ0CsjzB8cjAmKc/va/kIgeDI/TxsigdncE/4be734m0cvIYwNaV4i2XqAw==}
@@ -2737,7 +2737,7 @@ snapshots:
       '@napi-rs/lzma-linux-x64-gnu': 1.5.1
       fsevents: 2.3.3
 
-  '@seatlayer/core@1.1.0':
+  '@seatlayer/core@1.1.1':
     dependencies:
       earcut: 3.2.3
       konva: 10.3.1
@@ -2747,9 +2747,9 @@ snapshots:
       - canvas
       - skia-canvas
 
-  '@seatlayer/js@1.1.0':
+  '@seatlayer/js@1.1.1':
     dependencies:
-      '@seatlayer/core': 1.1.0
+      '@seatlayer/core': 1.1.1
     transitivePeerDependencies:
       - canvas
       - skia-canvas

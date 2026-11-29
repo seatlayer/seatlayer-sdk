@@ -54,6 +54,18 @@ selects and **holds**, and your trusted server **books** the hold.
 npm install @seatlayer/react
 ```
 
+## Upgrading to 1.1.1
+
+Nothing needs a code change.
+
+- **`SeatManager` with `locale` shows the Control room.** With a language other
+  than English, the board used to stay blank: a setting this component passes
+  right after it starts drawing arrived while that language's words were still
+  loading, and threw. The board now opens in that language, on the tool you
+  asked for.
+- **One version of the SDK.** If your app also installs `@seatlayer/js`
+  itself, move it to 1.1.1 as well.
+
 ## Upgrading to 1.1.0
 
 Nothing needs a code change. What a buyer may now see:
