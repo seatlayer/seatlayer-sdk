@@ -53,7 +53,7 @@ npm install @seatlayer/angular
 
 The component is **standalone**: import it directly, no NgModule needed.
 
-## Upgrading to 1.0.10
+## Upgrading to 1.1.0
 
 Nothing needs a code change. What a buyer may now see:
 
@@ -75,7 +75,7 @@ Nothing needs a code change. What a buyer may now see:
 - **A standing area takes its category's colour** on the map, as its legend
   dot does.
 - **One version of the SDK.** If your app also installs `@seatlayer/js`
-  itself, move it to 1.0.10 as well.
+  itself, move it to 1.1.0 as well.
 
 ## Upgrading to 1.0.9
 

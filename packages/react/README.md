@@ -54,7 +54,7 @@ selects and **holds**, and your trusted server **books** the hold.
 npm install @seatlayer/react
 ```
 
-## Upgrading to 1.0.10
+## Upgrading to 1.1.0
 
 Nothing needs a code change. What a buyer may now see:
 
@@ -80,7 +80,7 @@ Nothing needs a code change. What a buyer may now see:
   its loading and error screens). Changing it rebuilds the board or reopens the
   Designer. Without it, nothing changes.
 - **One version of the SDK.** If your app also installs `@seatlayer/js`
-  itself, move it to 1.0.10 as well.
+  itself, move it to 1.1.0 as well.
 
 ## Upgrading to 1.0.9
 
