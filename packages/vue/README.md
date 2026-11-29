@@ -49,6 +49,15 @@ also re-exports the plain JavaScript `SeatPickerWidget` class and the
 npm install @seatlayer/vue
 ```
 
+## Upgrading to 1.2.0
+
+Nothing needs a code change, and nothing a buyer sees changes. The release
+adds the focused seat's live point to `@seatlayer/js`, for the app SDKs that
+draw their own seat card; this component does not use it.
+
+- **One version of the SDK.** If your app also installs `@seatlayer/js`
+  itself, move it to 1.2.0 as well.
+
 ## Upgrading to 1.1.1
 
 Nothing needs a code change, and nothing a buyer sees changes. The release
