@@ -49,6 +49,15 @@ also re-exports the plain JavaScript `SeatPickerWidget` class and the
 npm install @seatlayer/vue
 ```
 
+## Upgrading to 1.1.1
+
+Nothing needs a code change, and nothing a buyer sees changes. The release
+fixes `SeatManager` with a `locale` in `@seatlayer/js`: a setter called while
+the language's words load no longer throws.
+
+- **One version of the SDK.** If your app also installs `@seatlayer/js`
+  itself, move it to 1.1.1 as well.
+
 ## Upgrading to 1.1.0
 
 Nothing needs a code change. What a buyer may now see:
