@@ -60,6 +60,16 @@ Nothing needs a code change. What a buyer may now see:
   error callback gets code `season_operation_not_found`, and the Season opens
   as if no id were given. Before, the map failed to load. The other session's
   hold is not released; it runs out on its own clock.
+- **A second tap on a table in the cart asks first.** A whole or party table
+  already in the cart now opens the Remove card a held table gets, as a single
+  seat does: Remove takes it out, Cancel keeps it with its guest count. With
+  `confirmSelection` off it goes at once, as a seat does. A card about a table
+  rings every chair of it.
+- **The seat card through a phone turn.** While a seat card is open, turning
+  the phone keeps the seat's zoom and the seat on the map, and a card that
+  stands over its seat stays whole on screen.
+- **A standing area takes its category's colour** on the map, as its legend
+  dot does.
 - **One version of the SDK.** If your app also installs `@seatlayer/js`
   itself, move it to 1.0.10 as well.
 
