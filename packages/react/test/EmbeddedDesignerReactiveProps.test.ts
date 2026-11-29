@@ -91,4 +91,19 @@ describe('EmbeddedDesigner reactive props', () => {
     expect(instances).toHaveLength(1);
     expect(instance.setRelaunchPolicy).toHaveBeenLastCalledWith(undefined, false);
   });
+
+  it('passes locale to the Designer and reopens it when the language changes', async () => {
+    const { EmbeddedDesigner } = await import('../src/EmbeddedDesigner');
+    await act(async () => {
+      root.render(createElement(EmbeddedDesigner, { designerUrl: 'https://designer.test/embed#one', locale: 'fr' }));
+    });
+    expect(instances[0]!.options.locale).toBe('fr');
+
+    await act(async () => {
+      root.render(createElement(EmbeddedDesigner, { designerUrl: 'https://designer.test/embed#one', locale: 'en' }));
+    });
+    expect(instances).toHaveLength(2);
+    expect(instances[0]!.destroy).toHaveBeenCalled();
+    expect(instances[1]!.options.locale).toBe('en');
+  });
 });

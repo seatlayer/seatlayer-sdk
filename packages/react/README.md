@@ -763,6 +763,7 @@ with cause-specific copy. The skeleton honors `prefers-reduced-motion`.
 | --- | --- | --- | --- |
 | `showLoadingState` | `boolean?` | `true` | Render the built-in skeleton and error card. Set `false` to supply your own chrome. |
 | `loadingTimeoutMs` | `number?` | `20000` | Show the error card if `ready` never arrives within this window. |
+| `locale` | `string?` | — | The organiser's language (`'fr'`) for the Designer and these screens. Changing it reopens the Designer. |
 | `onRequestRelaunch` | `() => void` | none | Called by **"Try again"** _and_ by automatic renewal (below). Mint a fresh session and set a new `designerUrl` (which recreates the iframe and returns to loading). When omitted, "Try again" reloads the current URL. |
 | `autoRenewSession` | `boolean?` | `true`¹ | Silently renew the session before it expires and auto-recover once if an expiry error slips through. ¹Defaults `true` only when `onRequestRelaunch` is provided; a no-op without it. Set `false` for fully manual "Try again". |
 
