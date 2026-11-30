@@ -54,6 +54,20 @@ selects and **holds**, and your trusted server **books** the hold.
 npm install @seatlayer/react
 ```
 
+## Upgrading to 1.2.1
+
+Nothing needs a code change. What a buyer may now see:
+
+- **A Season or a run with one date** no longer says "the same seats for
+  every date" or counts its one date ("all 1 performances", "All 1 dates
+  included"). Those lines show as before from two dates on. The ⓘ in
+  "Your seats" is hidden when it has no sentence.
+- **`SeasonPicker`'s `onStatusChange`:** with one date to come, the pending
+  status of a same-seat hold carries an empty `message`, where it said
+  "Holding the same seats for every performance."
+- **One version of the SDK.** If your app also installs `@seatlayer/js`
+  itself, move it to 1.2.1 as well.
+
 ## Upgrading to 1.2.0
 
 Nothing needs a code change, and nothing a buyer sees changes. The release
