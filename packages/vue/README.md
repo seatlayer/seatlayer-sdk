@@ -49,6 +49,24 @@ also re-exports the plain JavaScript `SeatPickerWidget` class and the
 npm install @seatlayer/vue
 ```
 
+## Upgrading to 1.3.0
+
+Nothing needs a code change. What a buyer may now see:
+
+- **A hold that ran out** offers its still-free seats back with "Select
+  them again": after the checkout card, at a handed-off checkout's
+  deadline and after a reload. It is a new hold on free seats only; a seat
+  another buyer took is never offered.
+- **The event's per-order ticket cap.** The picker caps the selection at
+  the event's cap and says "You can select up to N tickets for this
+  order." A smaller cap of your own stays. `selection-limit` reports the cap.
+- **The checkout card's "Order" row** shows the order number, not the
+  order id.
+- **`ApiError`** has two new optional fields: `labels` (the seats an
+  expired hold's refusal names) and `limit` (the per-order cap).
+- **One version of the SDK.** If your app also installs `@seatlayer/js`
+  itself, move it to 1.3.0 as well.
+
 ## Upgrading to 1.2.1
 
 Nothing needs a code change. What a buyer may now see:
