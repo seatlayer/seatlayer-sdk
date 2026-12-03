@@ -53,6 +53,25 @@ npm install @seatlayer/angular
 
 The component is **standalone**: import it directly, no NgModule needed.
 
+## Upgrading to 1.3.1
+
+Nothing needs a code change. What a buyer may now see:
+
+- **A run names its seats the way the map does.** A run's seat lists, date
+  tabs, held lines and payment card show each seat as the map does ("A-7"),
+  not by its stored label. A held line keeps a gap between the date's name
+  and its seats.
+- **Your page's heading and paragraph styles stay out of the picker.** A
+  website's own styles for headings and paragraphs no longer change the text
+  in the seat picker and checkout card; styles written for SeatLayer's class
+  names still apply. Screen readers still find the same headings. If your
+  page styled the widget by tag, for example `#seatlayer-chart h2`, write
+  that rule for the class instead.
+- **The checkout card shows the date and time before the venue,** so a long
+  venue name never hides the show time.
+- **One version of the SDK.** If your app also installs `@seatlayer/js`
+  itself, move it to 1.3.1 as well.
+
 ## Upgrading to 1.3.0
 
 Nothing needs a code change. What a buyer may now see:
