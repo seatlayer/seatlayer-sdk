@@ -53,6 +53,25 @@ npm install @seatlayer/angular
 
 The component is **standalone**: import it directly, no NgModule needed.
 
+## Upgrading to 1.4.0
+
+Nothing needs a code change. What a buyer may now see:
+
+- **A run's dates above its map.** A run that sells the same seat for every
+  date shows its dates above the map, each marked Available, Selling fast or
+  Sold out. Choosing a date shows that date's seats.
+- **A Season's single dates too.** A Season that sells its dates as single
+  tickets shows those dates above the map in the same way.
+- **Hold times on SeatLayer's clock.** On a phone or computer whose clock is
+  wrong, the map loads, and hold and offer countdowns count on SeatLayer's
+  time.
+- **Run and Season maps stay current.** Seats other buyers take show within
+  seconds. A tab in the background pauses until it is shown again.
+- **Back from the payment page.** The checkout card shows its form again,
+  with what was typed.
+- **One version of the SDK.** If your app also installs `@seatlayer/js`
+  itself, move it to 1.4.0 as well.
+
 ## Upgrading to 1.3.1
 
 Nothing needs a code change. What a buyer may now see:
