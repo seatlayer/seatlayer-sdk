@@ -54,6 +54,24 @@ selects and **holds**, and your trusted server **books** the hold.
 npm install @seatlayer/react
 ```
 
+## Upgrading to 1.5.0
+
+Nothing needs a code change. What a buyer may now see:
+
+- **A run's map is one date's map.** A run that sells the same seat for every
+  date opens as a single map, with its dates in a bar under the map's header,
+  each marked Available, Selling fast or Sold out.
+- **The seat card lists the dates.** A seat shows each date with its time, and
+  the date the buyer came from starts ticked. A seat free on only some dates
+  offers just those dates.
+- **The cart and the payment card count what is held,** for example "1 seat ·
+  2 dates", with each seat's dates and prices under it. The countdown and the
+  dates are in the text colour, and nothing sits under the pay button.
+- **Season types.** `origin_not_allowed` is deprecated: SeatLayer no longer
+  sends it, and code that names it still compiles.
+- **One version of the SDK.** If your app also installs `@seatlayer/js`
+  itself, move it to 1.5.0 as well.
+
 ## Upgrading to 1.4.0
 
 Nothing needs a code change. What a buyer may now see:
