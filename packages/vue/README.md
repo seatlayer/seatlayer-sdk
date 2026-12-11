@@ -49,6 +49,29 @@ also re-exports the plain JavaScript `SeatPickerWidget` class and the
 npm install @seatlayer/vue
 ```
 
+## Upgrading to 1.6.0
+
+Nothing needs a code change. What a buyer may now see:
+
+- **A Season opens on its packages.** One card per package, with its dates
+  and its lowest price; one press goes to its seats. The new Season option
+  `openOn: 'seats' | 'dates'` opens past the package cards, on a package's
+  seats or on the single dates.
+- **A paid order shows before the map.** A buyer back from paying sees the
+  order's card at once, for single events, runs and Seasons. `render()` and
+  `open()` finish when the card is up, and `onOrderConfirmed` still runs
+  once.
+- **Run and Season dates are live.** A seat another buyer takes turns grey in
+  about half a second on a run's map and a Season's single dates.
+- **A test-mode event opens by itself** when its sale starts, as a live-mode
+  event already did.
+- **More from `@seatlayer/core`.** Seven names are added
+  (`formatFullMoney`, `chartColorHex`, `THEME_COLOR_FIELDS`,
+  `CATEGORY_COLOR_FALLBACK`, `buyerCategoryColor`, `buyerTheme`,
+  `withBuyerChartColors`). No name is removed.
+- **One version of the SDK.** If your app also installs `@seatlayer/js`
+  itself, move it to 1.6.0 as well.
+
 ## Upgrading to 1.5.0
 
 Nothing needs a code change. What a buyer may now see:
