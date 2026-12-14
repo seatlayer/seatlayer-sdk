@@ -54,6 +54,33 @@ selects and **holds**, and your trusted server **books** the hold.
 npm install @seatlayer/react
 ```
 
+## Upgrading to 1.7.1
+
+Nothing needs a code change. The wrappers skip 1.7.0: 1.7.1 carries it, with
+one fix. What a buyer may now see:
+
+- **A big sale's waiting line.** Only on an event whose organiser turned
+  big-sale on. The map's button shows the line ("Opens in …", "… ahead of
+  you", "It's your turn"), and seats are held only during the buyer's turn.
+  Every other event is unchanged.
+- **Busy holds try again.** A hold answered "busy" is tried again by itself
+  for up to 30 seconds, and the cart stays. Each try still reaches `onError`.
+- **Hold caps and ticket limits in their own words.** A buyer at the event's
+  hold cap, or at its per-buyer ticket limit, reads that limit instead of
+  "seats were just taken".
+- **The checkout card.** An unticked "Email me news and offers" where the
+  organiser turned it on; "Use my email for every ticket" under Ticket
+  holders; a line priced by an offer carries its name; totals add up in the
+  currency's minor unit (19.99 + 12.50 is 32.49).
+- **Runs and Seasons keep the buyer's hold through a reload**, and a hold the
+  server still keeps is no longer released on the page.
+- **New names, none removed.** The Season option `backToPackages` (off by
+  default: Back from a package's map returns to the package cards),
+  `ManageConflict` for `ManageApiError.conflicts`, `offerName` on each
+  checkout hand-off line, and `ApiError.holdLimit` and `ApiError.remaining`.
+- **One version of the SDK.** If your app also installs `@seatlayer/js`
+  itself, move it to 1.7.1 as well.
+
 ## Upgrading to 1.6.0
 
 Nothing needs a code change. What a buyer may now see:
