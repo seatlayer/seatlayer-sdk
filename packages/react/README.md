@@ -54,6 +54,26 @@ selects and **holds**, and your trusted server **books** the hold.
 npm install @seatlayer/react
 ```
 
+## Upgrading to 1.7.2
+
+Nothing needs a code change, and no option, callback or type is added or
+removed. What a buyer may now see:
+
+- **A run's date tab books with one tap.** On a run sold with flexible dates
+  and the same seat, a tap on a free seat while a date tab is open puts it in
+  the cart for that date, with no Choose dates card; a second tap takes it
+  out. On All dates the card opens for every seat. For the first seat it
+  ticks no date, and the dates the seat is not free on are greyed and named
+  "Not available".
+- **A held seat can be given back after Back to seats.** On a run or a
+  Season, the held seat's ✕ and the Remove card show again when the buyer
+  comes back from checkout.
+- **A map rebuilt while it loads stays quiet.** A run's picker removed before
+  its first load finished no longer reports a chart-load failure or draws an
+  error panel into the next picker.
+- **One version of the SDK.** If your app also installs `@seatlayer/js`
+  itself, move it to 1.7.2 as well.
+
 ## Upgrading to 1.7.1
 
 Nothing needs a code change. The wrappers skip 1.7.0: 1.7.1 carries it, with
