@@ -202,9 +202,30 @@ the full flow, including the server route that books the hold.
 | Examples | [React example](https://github.com/seatlayer/seatlayer-react-example) · [Next.js example](https://github.com/seatlayer/seatlayer-nextjs-example) | [Live demos](https://seatlayer.io/demo/) |
 | Mobile and server SDKs | [Mobile SDKs](https://docs.seatlayer.io/buyer-sdk/mobile/) · [Server SDKs](https://docs.seatlayer.io/server-sdk/install/) | |
 
+## Enterprise: big on-sales
+
+For stadium-size on-sales, SeatLayer Enterprise adds a virtual waiting room inside your own page.
+The seat picker shows the whole line itself, with SDK 1.7 or later, and your page needs no new
+code. Buyers can explore the seat map and choose seats while they wait. Your checkout and your
+payments stay yours.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset=".github/images/waiting-line-phone-dark.svg">
+  <source media="(max-width: 600px)" srcset=".github/images/waiting-line-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/waiting-line-dark.svg">
+  <img alt="Your page, SeatLayer and your server, with the seven steps of a big on-sale between them" src=".github/images/waiting-line-light.svg">
+</picture>
+
+Made for exceptional demand, such as a stadium concert or a final. Everyday events sell smoothly
+without it. [Contact us](https://seatlayer.io/contact/)
+
+[Guide for developers](https://docs.seatlayer.io/buyer-sdk/big-on-sales/) ·
+[How a big on-sale works](https://docs.seatlayer.io/platform/big-on-sale-architecture/) ·
+[Virtual waiting room](https://seatlayer.io/virtual-waiting-room/)
+
 ## Scale evidence
 
-Benchmarked on public 100,000-, 150,000- and 200,000-seat venue fixtures on 15 September 2026: 200,000 seats chart-ready in 1.95 s, desktop, local production build. In a full-scale benchmark on 15 December 2026, 100,000 buyers arrived for one 36,000-seat event within 11 minutes, with zero server errors. Method, fixtures and run files: https://github.com/seatlayer/seatlayer-performance. Live 200,000-seat stadium demo: https://app.seatlayer.io/demo/play/century-stadium-200k.
+Benchmarked on public 100,000-, 150,000- and 200,000-seat venue fixtures on 15 September 2026: 200,000 seats chart-ready in 1.95 s, desktop, local production build. In a full-scale benchmark of SeatLayer Enterprise's virtual waiting room on 15 December 2026, 100,000 buyers arrived for one 36,000-seat event within 11 minutes, with zero server errors. Method, fixtures and run files: https://github.com/seatlayer/seatlayer-performance. Live 200,000-seat stadium demo: https://app.seatlayer.io/demo/play/century-stadium-200k.
 
 ## Versions and support
 
