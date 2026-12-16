@@ -49,6 +49,34 @@ also re-exports the plain JavaScript `SeatPickerWidget` class and the
 npm install @seatlayer/vue
 ```
 
+## Upgrading to 1.7.4
+
+No option, callback or type is added or removed. Check one thing in your own
+code:
+
+- **A Season's single dates come back after a reload.** A buyer who holds
+  seats on single dates and comes back from the payment page, or reloads, now
+  finds those dates and seats in the cart, with the time that is left. The
+  `status-change` event with kind `held` then comes while the page loads. Before,
+  the page opened on the packages with an empty cart. `initialOperationId` and
+  `restoreOperation()` do the same for a hold on single dates.
+
+What a buyer may now see, only on an event with a waiting line:
+
+- **Nothing, until somebody has to wait.** No line and no turn clock while
+  everybody can go in. They show when people start to wait, and go away when
+  nobody waits any more.
+- **The right number near the front.** The number of people ahead is exact for
+  the first 160 in line. Behind them it is an estimate, as before. The first
+  in line reads "You're next".
+- **A page in line stays open.** It is no longer called expired after 30
+  minutes without a touch.
+
+On every picker, a screen reader no longer finds "Tickets for this event aren't
+on sale yet." after sales have opened.
+
+If your app also installs `@seatlayer/js` itself, move it to 1.7.4 as well.
+
 ## Upgrading to 1.7.3
 
 No option, callback or type is added or removed. Check these three things in
