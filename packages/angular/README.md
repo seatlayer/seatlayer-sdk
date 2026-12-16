@@ -53,6 +53,43 @@ npm install @seatlayer/angular
 
 The component is **standalone**: import it directly, no NgModule needed.
 
+## Upgrading to 1.7.3
+
+No option, callback or type is added or removed. Check these three things in
+your own code:
+
+- **Count each sale once.** `SeatPicker`'s `onBooked` now also runs, after
+  `onOrderConfirmed`, for a booking without a payment page. A page that
+  counts sales in both counts a free booking twice.
+- **`getGAAreas()` leaves out areas that are not for sale.** It listed them
+  as available before.
+- **`SeatingChart` hears that sales closed while the map is open.**
+  `salesClosed` now comes when sales pause or close, not only after a refused
+  hold. Sales may open again, and `mapStateChange` comes then, so do not
+  treat a close as final.
+
+What a buyer may now see, where your app uses SeatLayer's own checkout card:
+
+- **Codes and the booking fee.** "Have a code?" shows where a buyer can use
+  one, and the booking fee has its own row.
+- **A payment that was already started.** A buyer who comes back and changes
+  the email or adds a code can continue that payment.
+- **After a payment,** the card says what happened, also when a card was
+  declined or the money is on its way back. The confirmation lists the seats,
+  the PDF, the receipt and the ticket link.
+- **One language.** The card speaks the picker's language on runs and Seasons
+  too.
+
+On every picker:
+
+- **An area that is not for sale** reads "SOLD OUT" on the map and takes no
+  tap.
+- **After a free booking on the card,** the picker shows "You're all set".
+- **Large text on a phone.** The event name, the ticket line and the map's
+  buttons keep their room at 200%.
+
+If your app also installs `@seatlayer/js` itself, move it to 1.7.3 as well.
+
 ## Upgrading to 1.7.2
 
 Nothing needs a code change, and no option, callback or type is added or
