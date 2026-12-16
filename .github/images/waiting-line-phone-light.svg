@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="316" height="1075" viewBox="-14 -14 316 1075" role="img" aria-label="Your page, SeatLayer and your server, with the seven steps of a big on-sale between them." font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>Your page, SeatLayer and your server, with the seven steps of a big on-sale between them.</title>
+<style>.w-col{fill:#FAFAF9;stroke:#E8E6E1}.w-box{fill:#FFFFFF;stroke:#DCDAD4;stroke-width:1.5}.w-line{fill:#FFF7E3;stroke:#F4B740;stroke-width:2}.w-ln{fill:none;stroke:#66655F;stroke-width:1.75}.w-hd{fill:#66655F}.w-t{fill:#111110;font-weight:600}.w-h{fill:#5D5B55;font-weight:600}.w-s{fill:#5D5B55}.w-s2{fill:#2E2D2A}.w-pill,.w-n{fill:#111110}.w-pillt,.w-nt{fill:#FFFFFF;font-weight:600}.w-l{fill:#111110;font-weight:600;paint-order:stroke;stroke:#FFFFFF;stroke-width:5px;stroke-linejoin:round}.w-hold{fill:#F4B740}.w-holdt{fill:#1A1200;font-weight:600}.w-booked{fill:#111110}.w-bookedt{fill:#FFFFFF;font-weight:600}.w-free{fill:#F3F3F2;stroke:#DCDAD4}.w-freet{fill:#111110;font-weight:600}</style>
+<rect x="-14" y="-14" width="316" height="1075" rx="14" fill="#FFFFFF"/>
+<rect x="1" y="0" width="77" height="22" rx="11" class="w-pill"/>
+<text x="39.5" y="15.5" class="w-pillt" font-size="12.5" text-anchor="middle">Enterprise</text>
+<rect x="1" y="28" width="116" height="50" rx="10" class="w-line"/>
+<text x="11" y="48" class="w-s2" font-size="12.5">SeatLayer</text>
+<text x="11" y="66" class="w-t" font-size="14">Waiting line</text>
+<rect x="171" y="28" width="116" height="50" rx="10" class="w-box"/>
+<text x="181" y="48" class="w-s" font-size="12.5">Your server</text>
+<text x="181" y="66" class="w-t" font-size="14">Switches it on</text>
+<path d="M171 53L127 53" class="w-ln"/>
+<path d="M119 53l10 -5v10z" class="w-hd"/>
+<circle cx="144" cy="53" r="12" class="w-n"/>
+<text x="144" y="58" class="w-nt" font-size="13" text-anchor="middle">1</text>
+<text x="1" y="101" class="w-t" font-size="16">Switch it on</text>
+<text x="1" y="121" class="w-s" font-size="14.5">Set when sales open and turn on the line</text>
+<text x="1" y="141" class="w-s" font-size="14.5">for that event, from your server or in the</text>
+<text x="1" y="161" class="w-s" font-size="14.5">dashboard.</text>
+<rect x="1" y="191" width="116" height="50" rx="10" class="w-box"/>
+<text x="11" y="211" class="w-s" font-size="12.5">Your page</text>
+<text x="11" y="229" class="w-t" font-size="14">Seat picker</text>
+<rect x="171" y="191" width="116" height="50" rx="10" class="w-line"/>
+<text x="181" y="211" class="w-s2" font-size="12.5">SeatLayer</text>
+<text x="181" y="229" class="w-t" font-size="14">Waiting line</text>
+<path d="M117 216L161 216" class="w-ln"/>
+<path d="M169 216l-10 -5v10z" class="w-hd"/>
+<circle cx="144" cy="216" r="12" class="w-n"/>
+<text x="144" y="221" class="w-nt" font-size="13" text-anchor="middle">2</text>
+<text x="1" y="264" class="w-t" font-size="16">Join the line</text>
+<text x="1" y="284" class="w-s" font-size="14.5">The seat picker in our web SDK joins on</text>
+<text x="1" y="304" class="w-s" font-size="14.5">its own and shows how many people are</text>
+<text x="1" y="324" class="w-s" font-size="14.5">ahead.</text>
+<rect x="1" y="354" width="116" height="50" rx="10" class="w-box"/>
+<text x="11" y="374" class="w-s" font-size="12.5">Your page</text>
+<text x="11" y="392" class="w-t" font-size="14">Seat picker</text>
+<rect x="171" y="354" width="116" height="50" rx="10" class="w-line"/>
+<text x="181" y="374" class="w-s2" font-size="12.5">SeatLayer</text>
+<text x="181" y="392" class="w-t" font-size="14">Waiting line</text>
+<path d="M171 379L127 379" class="w-ln"/>
+<path d="M119 379l10 -5v10z" class="w-hd"/>
+<circle cx="144" cy="379" r="12" class="w-n"/>
+<text x="144" y="384" class="w-nt" font-size="13" text-anchor="middle">3</text>
+<text x="1" y="427" class="w-t" font-size="16">A buyer’s turn</text>
+<text x="1" y="447" class="w-s" font-size="14.5">People go in at a pace the seats can</text>
+<text x="1" y="467" class="w-s" font-size="14.5">take. Buyers can’t hold a seat without a</text>
+<text x="1" y="487" class="w-s" font-size="14.5">turn.</text>
+<rect x="1" y="517" width="116" height="50" rx="10" class="w-box"/>
+<text x="11" y="537" class="w-s" font-size="12.5">Your page</text>
+<text x="11" y="555" class="w-t" font-size="14">Seat picker</text>
+<rect x="171" y="517" width="116" height="50" rx="10" class="w-box"/>
+<text x="181" y="537" class="w-s" font-size="12.5">SeatLayer</text>
+<text x="181" y="555" class="w-t" font-size="14">Event’s seats</text>
+<path d="M117 542L161 542" class="w-ln"/>
+<path d="M169 542l-10 -5v10z" class="w-hd"/>
+<circle cx="144" cy="542" r="12" class="w-n"/>
+<text x="144" y="547" class="w-nt" font-size="13" text-anchor="middle">4</text>
+<text x="1" y="590" class="w-t" font-size="16">Hold seats</text>
+<text x="1" y="610" class="w-s" font-size="14.5">One place decides who gets a seat, so</text>
+<text x="1" y="630" class="w-s" font-size="14.5">no seat is sold twice.</text>
+<rect x="1" y="660" width="116" height="50" rx="10" class="w-box"/>
+<text x="11" y="680" class="w-s" font-size="12.5">Your page</text>
+<text x="11" y="698" class="w-t" font-size="14">Your checkout</text>
+<rect x="171" y="660" width="116" height="50" rx="10" class="w-box"/>
+<text x="181" y="680" class="w-s" font-size="12.5">SeatLayer</text>
+<text x="181" y="698" class="w-t" font-size="14">Event’s seats</text>
+<path d="M171 685L127 685" class="w-ln"/>
+<path d="M119 685l10 -5v10z" class="w-hd"/>
+<circle cx="144" cy="685" r="12" class="w-n"/>
+<text x="144" y="690" class="w-nt" font-size="13" text-anchor="middle">5</text>
+<text x="1" y="733" class="w-t" font-size="16">Hold ID</text>
+<text x="1" y="753" class="w-s" font-size="14.5">Your checkout opens. The seats stay on</text>
+<text x="1" y="773" class="w-s" font-size="14.5">hold for a set time while the buyer pays.</text>
+<rect x="1" y="803" width="116" height="50" rx="10" class="w-box"/>
+<text x="11" y="823" class="w-s" font-size="12.5">Your page</text>
+<text x="11" y="841" class="w-t" font-size="14">Your checkout</text>
+<rect x="171" y="803" width="116" height="50" rx="10" class="w-box"/>
+<text x="181" y="823" class="w-s" font-size="12.5">Your server</text>
+<text x="181" y="841" class="w-t" font-size="14">Books seats</text>
+<path d="M117 828L161 828" class="w-ln"/>
+<path d="M169 828l-10 -5v10z" class="w-hd"/>
+<circle cx="144" cy="828" r="12" class="w-n"/>
+<text x="144" y="833" class="w-nt" font-size="13" text-anchor="middle">6</text>
+<text x="1" y="876" class="w-t" font-size="16">Paid</text>
+<text x="1" y="896" class="w-s" font-size="14.5">With your own payment provider.</text>
+<rect x="1" y="926" width="116" height="50" rx="10" class="w-box"/>
+<text x="11" y="946" class="w-s" font-size="12.5">SeatLayer</text>
+<text x="11" y="964" class="w-t" font-size="14">Event’s seats</text>
+<rect x="171" y="926" width="116" height="50" rx="10" class="w-box"/>
+<text x="181" y="946" class="w-s" font-size="12.5">Your server</text>
+<text x="181" y="964" class="w-t" font-size="14">Books seats</text>
+<path d="M171 951L127 951" class="w-ln"/>
+<path d="M119 951l10 -5v10z" class="w-hd"/>
+<circle cx="144" cy="951" r="12" class="w-n"/>
+<text x="144" y="956" class="w-nt" font-size="13" text-anchor="middle">7</text>
+<text x="1" y="999" class="w-t" font-size="16">Book the hold</text>
+<text x="1" y="1019" class="w-s" font-size="14.5">With the hold ID and your secret key. Not</text>
+<text x="1" y="1039" class="w-s" font-size="14.5">paid in time? The seats are free again.</text>
+</svg>
