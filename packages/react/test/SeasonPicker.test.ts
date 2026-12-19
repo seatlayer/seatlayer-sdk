@@ -166,6 +166,14 @@ describe('@seatlayer/react SeasonPicker', () => {
     }
   });
 
+  it('forwards the first view, and never rebuilds on it', async () => {
+    const { SeasonPicker } = await import('../src/SeasonPicker');
+    await act(async () => root.render(createElement(SeasonPicker, { season: 'sea_1', initialBuyerView: 'venue3d' })));
+    expect(constructed[0]).toMatchObject({ initialBuyerView: 'venue3d' });
+    await act(async () => root.render(createElement(SeasonPicker, { season: 'sea_1', initialBuyerView: 'map' })));
+    expect(constructed).toHaveLength(1);
+  });
+
   it('sends none of the three 3D options when the host sets none', async () => {
     const { SeasonPicker } = await import('../src/SeasonPicker');
     await act(async () => root.render(createElement(SeasonPicker, { season: 'sea_1' })));

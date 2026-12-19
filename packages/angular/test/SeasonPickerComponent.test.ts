@@ -152,6 +152,16 @@ describe('@seatlayer/angular SeasonPicker', () => {
     }
   });
 
+  it('forwards the first view, and never rebuilds on it', async () => {
+    const value = await makeComponent();
+    value.initialBuyerView = 'venue3d';
+    value.ngOnChanges({ season: { currentValue: 'sea_1' } });
+    expect(state.constructed[0]).toMatchObject({ initialBuyerView: 'venue3d' });
+    value.initialBuyerView = 'map';
+    value.ngOnChanges({ initialBuyerView: { currentValue: 'map' } });
+    expect(state.constructed).toHaveLength(1);
+  });
+
   it('sends the three 3D options as undefined when the host sets none', async () => {
     const value = await makeComponent();
     value.ngOnChanges({ season: { currentValue: 'sea_1' } });
