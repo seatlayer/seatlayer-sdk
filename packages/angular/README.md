@@ -53,6 +53,25 @@ npm install @seatlayer/angular
 
 The component is **standalone**: import it directly, no NgModule needed.
 
+## Upgrading to 1.7.5
+
+No picker option or callback is added or removed. Check one thing in your own
+code, only if you use the organizer `SeatManager` with TypeScript:
+
+- **`bookedValue` can be absent.** In the control-room snapshot, `bookedValue`
+  and `revenue` are now optional, and `bookedValueStatus` can be `unavailable`.
+  Check for `bookedValue` before you read `gross`. The seat counts are always
+  there.
+
+What a buyer may now see:
+
+- **A new look in 3D.** Open-air venues have a lower sun and shade, and tall
+  stands have a roof you see from below. Grass, courts, ice and tracks have
+  their own surface. A chart with a brand colour shows it on the boards, the
+  stand fronts and a theatre's curtain.
+
+If your app also installs `@seatlayer/js` itself, move it to 1.7.5 as well.
+
 ## Upgrading to 1.7.4
 
 No option, callback or type is added or removed. Check one thing in your own
