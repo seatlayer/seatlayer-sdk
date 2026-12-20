@@ -49,6 +49,31 @@ also re-exports the plain JavaScript `SeatPickerWidget` class and the
 npm install @seatlayer/vue
 ```
 
+## Upgrading to 1.7.6
+
+One option is new, and no option or callback is removed. Check two things in your own code:
+
+- **A floor plan set to "Opens in: 3D"** in the Designer. `SeasonPicker` now opens in 3D for it.
+  To keep the map first, pass `initialBuyerView="map"`. `SeatingChart` does not
+  follow the floor plan: call its `setBuyerView`.
+- **`SeatManager` with a token that lacks `event:view`.** The API refuses it live
+  updates, and the session now ends after that one answer: the connection status is
+  `ended`. Before, it asked again every 15 seconds. Call `retrySession()` once your
+  token carries `event:view`.
+
+New:
+
+- **A view to open on.** Pass `initialBuyerView="venue3d"` (or `"map"`) to
+  `SeasonPicker`: the view the buyer sees first. It is read when the picker opens.
+
+What a buyer may now see:
+
+- **Colourblind-safe colours in 3D too.** The stands wear the colours the map shows.
+- **A season's price that changed during checkout.** With SeatLayer's checkout, the
+  card shows the new total and asks again before anything is taken.
+
+If your app also installs `@seatlayer/js` itself, move it to 1.7.6 as well.
+
 ## Upgrading to 1.7.5
 
 No picker option or callback is added or removed. Check one thing in your own
@@ -794,6 +819,8 @@ operationId, { 'A-2': 'child' })` names them yourself; a label left out is adult
 
 The Season picker takes the same three 3D props as the seating chart:
 `enable3D`, `enable3DCrowd` and `touchNavigation3D`. Changing one rebuilds it.
+`initialBuyerView` (`'map'` or `'venue3d'`) sets the view the buyer sees first;
+left out, the floor plan decides.
 
 The picker opens on step 1, the package with its dates and prices. Pass
 `package="spl_half"` (the package's key) to open on that package instead of the
