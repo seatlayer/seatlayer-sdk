@@ -143,6 +143,8 @@ const seatManagerProps = {
   unavailableObjects: { type: Array as PropType<readonly string[]>, default: undefined },
   /** The hover word for `unavailableObjects`. Live. */
   unavailableObjectsReason: { type: String, default: undefined },
+  /** How `unavailableObjects` look: `'held'` (yellow, the default) or `'taken'` (the grey of a sold seat). Read when it opens. */
+  unavailableObjectsPaint: { type: String as PropType<'held' | 'taken'>, default: undefined },
   /** Prices the map's hover shows: a map overrides, null hides. Live. */
   categoryPrices: {
     type: Object as PropType<Record<string, SeatManagerCategoryPrice> | null>,
@@ -337,6 +339,7 @@ export const SeatManager = defineComponent({
         unavailableObjectsSelectable: props.unavailableObjectsSelectable,
         unavailableObjects: props.unavailableObjects,
         unavailableObjectsReason: props.unavailableObjectsReason,
+        unavailableObjectsPaint: props.unavailableObjectsPaint,
         categoryPrices: props.categoryPrices,
         maxSelectedObjects: props.maxSelectedObjects,
         numberOfPlacesToSelect: props.numberOfPlacesToSelect,

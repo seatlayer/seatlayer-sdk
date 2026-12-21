@@ -138,6 +138,8 @@ export class SeatLayerSeatManagerComponent implements OnChanges {
   @Input() unavailableObjects?: readonly string[];
   /** The hover word for `unavailableObjects`. Live. */
   @Input() unavailableObjectsReason?: string;
+  /** How `unavailableObjects` look: `'held'` (yellow, the default) or `'taken'` (the grey of a sold seat). Read when it opens. */
+  @Input() unavailableObjectsPaint?: 'held' | 'taken';
   /** Prices the map's hover shows: a map overrides, null hides. Live. */
   @Input() categoryPrices?: Record<string, SeatManagerCategoryPrice> | null;
   /** Cap on the selection. Live. */
@@ -399,6 +401,7 @@ export class SeatLayerSeatManagerComponent implements OnChanges {
         unavailableObjectsSelectable: this.unavailableObjectsSelectable,
         unavailableObjects: this.unavailableObjects,
         unavailableObjectsReason: this.unavailableObjectsReason,
+        unavailableObjectsPaint: this.unavailableObjectsPaint,
         categoryPrices: this.categoryPrices,
         maxSelectedObjects: this.maxSelectedObjects,
         numberOfPlacesToSelect: this.numberOfPlacesToSelect,

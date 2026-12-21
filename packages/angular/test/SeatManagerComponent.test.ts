@@ -195,11 +195,12 @@ describe('Angular SeatManager inputs', () => {
   it('passes unavailable seats at mount and repaints them in place when the list changes', () => {
     const first = ['A-1', 'A-2'];
     const component = mount({
-      eventKey: 'ev_1', token: 'mse_one', unavailableObjects: first, unavailableObjectsReason: 'Kept for renewal',
+      eventKey: 'ev_1', token: 'mse_one', unavailableObjects: first, unavailableObjectsReason: 'Kept for renewal', unavailableObjectsPaint: 'taken',
     });
     const instance = instances[0]!;
     expect(instance.options.unavailableObjects).toBe(first);
     expect(instance.options.unavailableObjectsReason).toBe('Kept for renewal');
+    expect(instance.options.unavailableObjectsPaint).toBe('taken');
 
     set(component, { unavailableObjects: ['A-2', 'B-7'] });
     expect(instance.setUnavailableObjects).toHaveBeenCalledWith(['A-2', 'B-7'], 'Kept for renewal');

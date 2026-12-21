@@ -132,6 +132,8 @@ export const SeasonPicker = defineComponent({
     recoveryTimeoutMs: { type: Number, default: undefined },
     /** Offer the 3D venue view (default true). Changing it rebuilds. */
     enable3D: { type: Boolean, default: undefined },
+    /** A discount code to apply at checkout, usually from your page's address. Read when the picker opens. */
+    discountCode: { type: String, default: undefined },
     /** The view the buyer sees first: `'map'` or `'venue3d'`. Left out, the floor plan decides. Read when the picker opens. */
     initialBuyerView: { type: String as PropType<SeasonPickerOptions['initialBuyerView']>, default: undefined },
     /** The standing crowd in 3D, drawn by default; false turns it off. Changing it rebuilds. */
@@ -195,6 +197,7 @@ export const SeasonPicker = defineComponent({
         singleDates: props.singleDates,
         followOpening: props.followOpening,
         recoveryTimeoutMs: props.recoveryTimeoutMs,
+        discountCode: props.discountCode,
         enable3D: props.enable3D,
         initialBuyerView: props.initialBuyerView,
         enable3DCrowd: props.enable3DCrowd,

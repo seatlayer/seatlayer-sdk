@@ -104,6 +104,8 @@ export class SeatLayerSeasonPickerComponent implements OnChanges {
   /** Offer the 3D venue view (default true). Changing it rebuilds. */
   @Input() enable3D?: boolean;
 
+  /** A discount code to apply at checkout, usually from your page's address. Read when the picker opens. */
+  @Input() discountCode?: string;
   /** The view the buyer sees first: `'map'` or `'venue3d'`. Left out, the floor plan decides. Read when the picker opens. */
   @Input() initialBuyerView?: SeasonPickerOptions['initialBuyerView'];
 
@@ -272,6 +274,7 @@ export class SeatLayerSeasonPickerComponent implements OnChanges {
         singleDates: this.singleDates,
         followOpening: this.followOpening,
         recoveryTimeoutMs: this.recoveryTimeoutMs,
+        discountCode: this.discountCode,
         enable3D: this.enable3D,
         initialBuyerView: this.initialBuyerView,
         enable3DCrowd: this.enable3DCrowd,
