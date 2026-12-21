@@ -54,6 +54,25 @@ selects and **holds**, and your trusted server **books** the hold.
 npm install @seatlayer/react
 ```
 
+## Upgrading to 1.7.8
+
+No option or callback is new or removed. Check one thing in your own code: a `readOnly`
+`SeatPicker` whose page relied on its "Sales are closed" words while the event is on sale. Those
+words are gone there. A draft, paused or ended event keeps its own.
+
+What changes by itself:
+
+- **The waiting line at the opening.** From 1.7.3 to 1.7.7, a page that counted down to a sale
+  with a waiting line stood still for the first minute after the opening. The line now moves from
+  the first second.
+- **Levels in the Control room.** On a chart with several levels, `SeatManager` has the buyers'
+  level buttons and opens on the same view as the buyers' page.
+- **A hold is extended once for one press.** When the answer to the "+5 min" button gets lost, the
+  picker asks once more, and the hold is still extended only once.
+- **A whole suite that is taken** says "Unavailable" on the buyer's map.
+
+If your app also installs `@seatlayer/js` itself, move it to 1.7.8 as well.
+
 ## Upgrading to 1.7.7
 
 Two options are new, and no option or callback is removed. Check three things in your own code:
