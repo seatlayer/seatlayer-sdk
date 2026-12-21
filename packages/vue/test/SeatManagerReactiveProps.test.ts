@@ -171,11 +171,12 @@ describe('Vue SeatManager reactive props', () => {
   it('passes unavailable seats at mount and repaints them in place when the list changes', async () => {
     const first = ['A-1', 'A-2'];
     const view = await mount({
-      eventKey: 'ev_1', token: 'mse_one', unavailableObjects: first, unavailableObjectsReason: 'Kept for renewal',
+      eventKey: 'ev_1', token: 'mse_one', unavailableObjects: first, unavailableObjectsReason: 'Kept for renewal', unavailableObjectsPaint: 'taken',
     });
     const instance = view.instance();
     expect(instance.options.unavailableObjects).toEqual(first);
     expect(instance.options.unavailableObjectsReason).toBe('Kept for renewal');
+    expect(instance.options.unavailableObjectsPaint).toBe('taken');
 
     await view.update({
       eventKey: 'ev_1', token: 'mse_one', unavailableObjects: ['A-2', 'B-7'], unavailableObjectsReason: 'Kept for renewal',

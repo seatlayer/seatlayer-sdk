@@ -177,6 +177,17 @@ describe('@seatlayer/vue SeasonPicker', () => {
     expect(constructed).toHaveLength(1);
   });
 
+  it('forwards the page’s discount code, and never rebuilds on it', async () => {
+    const discountCode = ref('SPRING10');
+    app = createApp(defineComponent({ setup: () => () => h(SeasonPicker, { season: 'sea_1', discountCode: discountCode.value }) }));
+    app.mount(host);
+    await nextTick();
+    expect(constructed[0]).toMatchObject({ discountCode: 'SPRING10' });
+    discountCode.value = 'OTHER';
+    await nextTick();
+    expect(constructed).toHaveLength(1);
+  });
+
   it('sends the three 3D options as undefined when the host sets none', async () => {
     app = createApp(defineComponent({ setup: () => () => h(SeasonPicker, { season: 'sea_1' }) }));
     app.mount(host);

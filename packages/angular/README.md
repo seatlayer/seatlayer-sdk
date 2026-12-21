@@ -53,6 +53,37 @@ npm install @seatlayer/angular
 
 The component is **standalone**: import it directly, no NgModule needed.
 
+## Upgrading to 1.7.7
+
+Two options are new, and no option or callback is removed. Check three things in your own code:
+
+- **Level names.** On a chart with several levels, the level buttons show the organizer's
+  names, without codes. On a phone there is one level button. The view of all levels
+  stacked marks each level by its name too: `floorLabelStyle` on `SeatingChart` now
+  defaults to `'name'`. Pass `floorLabelStyle="number"` to keep the codes there.
+- **Group discounts beside the map.** An event with a group discount shows one line for
+  it ("4 or more tickets: 10% off"). Seat prices on the map stay the normal ones.
+- **The booking fee of each ticket type.** The seat card names the fee of the type the
+  buyer picks, and a fee can now be an amount, a percent or both.
+
+New:
+
+- **A discount code.** Set `discountCode` on the Season picker: the map says what the code
+  gives, and checkout starts with it applied. It is read when the picker opens.
+- **Seats kept back that look taken.** `unavailableObjectsPaint="taken"` on `SeatManager`
+  paints the seats in `unavailableObjects` in the grey of a sold seat, not the yellow of a
+  held one. It is read when the board opens.
+
+What a buyer may now see:
+
+- **Whole suites.** A section sold as one suite has one card and one line in the cart,
+  with one price. A checkout line carries `suite` when its seat belongs to one.
+- **The whole picker on a phone held sideways** in full screen, with its checkout button.
+- **In 3D,** the 2D map no longer covers the ticket panel, and the wheelchair button keeps
+  off the Map/3D switch.
+
+If your app also installs `@seatlayer/js` itself, move it to 1.7.7 as well.
+
 ## Upgrading to 1.7.6
 
 One option is new, and no option or callback is removed. Check two things in your own code:
@@ -822,6 +853,8 @@ operationId, { 'A-2': 'child' })` names them yourself; a label left out is adult
 
 The Season picker takes the same three 3D props as the seating chart:
 `enable3D`, `enable3DCrowd` and `touchNavigation3D`. Changing one rebuilds it.
+`discountCode` is a code to apply at checkout, such as the `?code=` of your page's
+address; it is read when the picker opens.
 `initialBuyerView` (`'map'` or `'venue3d'`) sets the view the buyer sees first;
 left out, the floor plan decides.
 

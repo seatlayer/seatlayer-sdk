@@ -162,6 +162,16 @@ describe('@seatlayer/angular SeasonPicker', () => {
     expect(state.constructed).toHaveLength(1);
   });
 
+  it('forwards the page’s discount code, and never rebuilds on it', async () => {
+    const value = await makeComponent();
+    value.discountCode = 'SPRING10';
+    value.ngOnChanges({ season: { currentValue: 'sea_1' } });
+    expect(state.constructed[0]).toMatchObject({ discountCode: 'SPRING10' });
+    value.discountCode = 'OTHER';
+    value.ngOnChanges({ discountCode: { currentValue: 'OTHER' } });
+    expect(state.constructed).toHaveLength(1);
+  });
+
   it('sends the three 3D options as undefined when the host sets none', async () => {
     const value = await makeComponent();
     value.ngOnChanges({ season: { currentValue: 'sea_1' } });

@@ -133,7 +133,7 @@ export const SeatManager = forwardRef<SeatManagerHandle, SeatManagerProps>(
       className, style, apiBase, eventKey, token, tokenExpiresAt,
       mode, currency, keepLiveWhileHidden, followLive, capabilities,
       selectedObjects, selectableObjects, unavailableObjectsSelectable,
-      unavailableObjects, unavailableObjectsReason, markedObjects, categoryPrices,
+      unavailableObjects, unavailableObjectsReason, unavailableObjectsPaint, markedObjects, categoryPrices,
       maxSelectedObjects, numberOfPlacesToSelect, isObjectSelectable, tools, chrome, kpis, timeZone, locale,
     } = props;
 
@@ -163,6 +163,7 @@ export const SeatManager = forwardRef<SeatManagerHandle, SeatManagerProps>(
         unavailableObjectsSelectable,
         unavailableObjects,
         unavailableObjectsReason,
+        unavailableObjectsPaint,
         markedObjects,
         categoryPrices,
         maxSelectedObjects,

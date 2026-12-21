@@ -140,12 +140,13 @@ describe('SeatManager reactive props', () => {
     const first = ['A-1', 'A-2'];
     await act(async () => {
       root.render(createElement(SeatManager, {
-        eventKey: 'ev_1', token: 'mse_one', unavailableObjects: first, unavailableObjectsReason: 'Kept for renewal',
+        eventKey: 'ev_1', token: 'mse_one', unavailableObjects: first, unavailableObjectsReason: 'Kept for renewal', unavailableObjectsPaint: 'taken',
       }));
     });
     const instance = instances[0]!;
     expect(instance.options.unavailableObjects).toBe(first);
     expect(instance.options.unavailableObjectsReason).toBe('Kept for renewal');
+    expect(instance.options.unavailableObjectsPaint).toBe('taken');
 
     instance.setUnavailableObjects.mockClear();
     await act(async () => {

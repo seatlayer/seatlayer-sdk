@@ -174,6 +174,14 @@ describe('@seatlayer/react SeasonPicker', () => {
     expect(constructed).toHaveLength(1);
   });
 
+  it('forwards the page’s discount code, and never rebuilds on it', async () => {
+    const { SeasonPicker } = await import('../src/SeasonPicker');
+    await act(async () => root.render(createElement(SeasonPicker, { season: 'sea_1', discountCode: 'SPRING10' })));
+    expect(constructed[0]).toMatchObject({ discountCode: 'SPRING10' });
+    await act(async () => root.render(createElement(SeasonPicker, { season: 'sea_1', discountCode: 'OTHER' })));
+    expect(constructed).toHaveLength(1);
+  });
+
   it('sends none of the three 3D options when the host sets none', async () => {
     const { SeasonPicker } = await import('../src/SeasonPicker');
     await act(async () => root.render(createElement(SeasonPicker, { season: 'sea_1' })));
