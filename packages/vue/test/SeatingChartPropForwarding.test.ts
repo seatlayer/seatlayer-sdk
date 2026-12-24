@@ -228,7 +228,7 @@ describe('SeatingChart prop forwarding', () => {
     expect(constructorCalls[0]?.touchNavigation3D).toBeUndefined();
   });
 
-  it('forwards the nine display options and emits the nine added events', async () => {
+  it('forwards the ten display options and emits the nine added events', async () => {
     const values = {
       theme: { mode: 'dark' },
       pricing: { prices: [] },
@@ -239,6 +239,7 @@ describe('SeatingChart prop forwarding', () => {
       floorLabelStyle: 'number',
       enableSeatView: true,
       max3DSeats: 1200,
+      initialBuyerView: 'venue3d' as const,
     };
     const listeners = {
       onConnectionChange: vi.fn(), onStatusChange: vi.fn(), onSalesClosed: vi.fn(),

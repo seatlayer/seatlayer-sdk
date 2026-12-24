@@ -106,14 +106,24 @@ export const SeasonPicker = defineComponent({
      * Do not turn this on if you rebuild the picker (changing props the
      * wrapper rebuilds on: season, apiBase, publicKey, checkout, returnUrl,
      * buyerAccessTokenProvider (by identity), buyerAccessToken,
-     * initialOperationId, package, ticketsByEmail, singleDates, followOpening,
-     * recoveryTimeoutMs, the 3D props, fetch (by identity), priceTypes) or
-     * hand the hold to your own
-     * checkout without the continue event.
+     * initialOperationId, package, openOn, date, ticketsByEmail, singleDates,
+     * followOpening, recoveryTimeoutMs, the 3D props, fetch (by identity),
+     * priceTypes) or hand the hold to your own checkout without the continue
+     * event.
      */
     releaseHoldOnDestroy: { type: Boolean, default: undefined },
     /** The package to open on, by its key; the first package without it. */
     package: { type: String, default: undefined },
+    /**
+     * Open past the package screen: `'seats'` (of `package`, or of the only
+     * package) or `'dates'`. Changing it rebuilds.
+     */
+    openOn: { type: String as PropType<SeasonPickerOptions['openOn']>, default: undefined },
+    /**
+     * With `openOn: 'dates'`: the date the map opens on, an event key of the
+     * single dates. Changing it rebuilds.
+     */
+    date: { type: String, default: undefined },
     /** The host emails a ticket per date itself: step 1 says so. */
     ticketsByEmail: { type: Boolean, default: undefined },
     /**
@@ -193,6 +203,8 @@ export const SeasonPicker = defineComponent({
         buyerAccessToken: props.buyerAccessToken,
         initialOperationId: props.initialOperationId,
         package: props.package,
+        openOn: props.openOn,
+        date: props.date,
         ticketsByEmail: props.ticketsByEmail,
         singleDates: props.singleDates,
         followOpening: props.followOpening,
@@ -232,6 +244,8 @@ export const SeasonPicker = defineComponent({
         props.buyerAccessToken,
         props.initialOperationId,
         props.package,
+        props.openOn,
+        props.date,
         props.ticketsByEmail,
         props.singleDates,
         props.followOpening,

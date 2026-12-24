@@ -221,6 +221,21 @@ describe('@seatlayer/react SeasonPicker', () => {
     expect(constructed).toHaveLength(2);
   });
 
+  it('forwards `date` with `openOn`, and opens on another date when it changes', async () => {
+    const { SeasonPicker } = await import('../src/SeasonPicker');
+    const open = (props: object) =>
+      act(async () => root.render(createElement(SeasonPicker, { season: 'sea_1', ...props })));
+    await open({});
+    expect(constructed[0]?.openOn).toBeUndefined();
+    expect(constructed[0]?.date).toBeUndefined();
+    await open({ openOn: 'dates', date: 'ev_may_1' });
+    expect(constructed[1]).toMatchObject({ season: 'sea_1', openOn: 'dates', date: 'ev_may_1' });
+    await open({ openOn: 'dates', date: 'ev_may_2' });
+    expect(constructed[2]).toMatchObject({ openOn: 'dates', date: 'ev_may_2' });
+    await open({ openOn: 'dates', date: 'ev_may_2' });
+    expect(constructed).toHaveLength(3);
+  });
+
   it('forwards startDatesCheckout, and throws once the picker is unmounted, as the other holds do', async () => {
     const { SeasonPicker } = await import('../src/SeasonPicker');
     const ref = createRef<SeasonPickerHandle>();

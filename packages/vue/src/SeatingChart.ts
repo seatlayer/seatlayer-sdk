@@ -176,6 +176,14 @@ export const SeatingChart = defineComponent({
     enableSeatView: { type: Boolean, default: undefined },
     /** Cap on seats drawn in 3D. Read once per mount. */
     max3DSeats: { type: Number, default: undefined },
+    /**
+     * The view the buyer sees first: `'map'` (default), `'venue3d'`, or
+     * `'chart'` for the one the floor plan chose. Read once per mount.
+     */
+    initialBuyerView: {
+      type: String as PropType<SeatingChartOptions['initialBuyerView']>,
+      default: undefined,
+    },
   },
 
   emits: {
@@ -281,7 +289,7 @@ export const SeatingChart = defineComponent({
       const onSeatViewChange = (info: CallbackArg<'onSeatViewChange'>) => emit('seat-view-change', info);
       const onBuyerViewChange = (state: CallbackArg<'onBuyerViewChange'>) => emit('buyer-view-change', state);
 
-      const instance = new CoreSeatingChart(buildSeatingChartOptions(
+      const options = buildSeatingChartOptions(
         element,
         {
           event: props.event,
@@ -341,7 +349,9 @@ export const SeatingChart = defineComponent({
           onSeatViewChange,
           onBuyerViewChange,
         },
-      ));
+      );
+      // Beside the shared list: `buildSeatingChartOptions` of 1.7.9 does not know it.
+      const instance = new CoreSeatingChart({ ...options, initialBuyerView: props.initialBuyerView });
 
       chart.value = instance;
       void instance.render();

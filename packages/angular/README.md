@@ -53,6 +53,41 @@ npm install @seatlayer/angular
 
 The component is **standalone**: import it directly, no NgModule needed.
 
+## Upgrading to 1.7.9
+
+Some options are new, and no option or callback is removed. Check these in your own code:
+
+- **CSS rules for bare tags.** A rule such as `button { min-height: 44px }` on your page no
+  longer reaches the picker. A rule for one of our classes, a `theme` and anything with
+  `!important` still do.
+- **Tests that read our markup.** The inner markup of the seat card and the cart is new.
+- **`onSelectionLimit` on `SeatingChart`** now also fires at the event's own ticket limit, where
+  the hold was refused before.
+- **A second tap on a chosen seat in 3D** no longer drops it on `SeatingChart`. The seat stays and
+  `onSeatRetap` is called, as on the map.
+
+New:
+
+- **A Season's date.** `SeasonPicker` takes `date` with `openOn: 'dates'`: the map opens on that
+  date, given by its event key. `openOn` is an input now too; it was not passed on before.
+- **The first view.** `defaultBuyerView` on `SeatPicker` picks the map or 3D by the number of seats,
+  for a floor plan left on "Automatic". `SeatingChart` takes `initialBuyerView`.
+- **Why the view changed.** `onBuyerViewChange` on `SeatPicker` carries `reason`: `opening`,
+  `buyer`, `host`, `failed` or `closed`.
+
+What changes by itself:
+
+- **One press holds one set of seats** at a very busy event. A second try after "503, try again"
+  gets the hold the first one made.
+- **Theatres and cinemas in 3D** have walls, a stage or a screen, and their own light. A floor
+  plan whose organizer chose "Map only" offers no 3D.
+- **3D opens sooner,** and the open level and stand go along between the map and 3D. A page that is
+  reloaded opens in the view the buyer had switched to.
+- **The seat card and the cart** are clearer. A price range counts only prices a seat on sale has.
+- **The Control room speaks Hungarian.**
+
+If your app also installs `@seatlayer/js` itself, move it to 1.7.9 as well.
+
 ## Upgrading to 1.7.8
 
 No option or callback is new or removed. Check one thing in your own code: a `readOnly`

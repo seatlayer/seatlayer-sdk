@@ -100,8 +100,8 @@ export interface SeasonPickerProps extends Omit<SeasonPickerOptions, 'container'
    * rebuilds on: season, apiBase, publicKey, checkout, returnUrl,
    * buyerAccessToken, initialOperationId, recoveryTimeoutMs, fetch,
    * maxSelection, numberOfPlacesToSelect, locale, initialView, the 3D props,
-   * theme, priceTypes, package, ticketsByEmail, singleDates) or hand the hold to your own
-   * checkout without onContinue.
+   * theme, priceTypes, package, openOn, date, ticketsByEmail, singleDates) or hand the hold
+   * to your own checkout without onContinue.
    */
   releaseHoldOnDestroy?: boolean;
   className?: string;
@@ -136,6 +136,8 @@ export const SeasonPicker = forwardRef<SeasonPickerHandle, SeasonPickerProps>(
       priceTypes,
       // `package` is a reserved word as a variable name, not as a property.
       package: packageKey,
+      openOn,
+      date,
       ticketsByEmail,
       singleDates,
       className,
@@ -183,7 +185,7 @@ export const SeasonPicker = forwardRef<SeasonPickerHandle, SeasonPickerProps>(
       season, apiBase, publicKey, checkout, returnUrl,
       buyerAccessToken, initialOperationId, recoveryTimeoutMs, fetch,
       maxSelection, numberOfPlacesToSelect, locale, initialView, enable3D, enable3DCrowd, touchNavigation3D, themeKey,
-      priceTypesKey, packageKey, ticketsByEmail, singleDates,
+      priceTypesKey, packageKey, openOn, date, ticketsByEmail, singleDates,
     ]);
 
     useImperativeHandle(ref, (): SeasonPickerHandle => ({
