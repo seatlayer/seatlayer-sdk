@@ -80,6 +80,18 @@ export class SeatLayerSeasonPickerComponent implements OnChanges {
   /** The package to open on, by its key; the first package without it. */
   @Input() package?: string;
 
+  /**
+   * Open past the package screen: `'seats'` (of `package`, or of the only
+   * package) or `'dates'`. Changing it rebuilds.
+   */
+  @Input() openOn?: SeasonPickerOptions['openOn'];
+
+  /**
+   * With `openOn: 'dates'`: the date the map opens on, an event key of the
+   * single dates. Changing it rebuilds.
+   */
+  @Input() date?: string;
+
   /** The host emails a ticket per date itself: step 1 says so. */
   @Input() ticketsByEmail?: boolean;
 
@@ -157,7 +169,8 @@ export class SeatLayerSeasonPickerComponent implements OnChanges {
   private static readonly REBUILD_INPUTS = new Set([
     'season', 'apiBase', 'publicKey', 'checkout', 'returnUrl',
     'buyerAccessTokenProvider', 'buyerAccessToken',
-    'initialOperationId', 'package', 'ticketsByEmail', 'singleDates', 'followOpening', 'recoveryTimeoutMs', 'fetch', 'priceTypes',
+    'initialOperationId', 'package', 'openOn', 'date', 'ticketsByEmail', 'singleDates', 'followOpening',
+    'recoveryTimeoutMs', 'fetch', 'priceTypes',
     'enable3D', 'enable3DCrowd', 'touchNavigation3D',
   ]);
   private readonly zone = inject(NgZone);
@@ -270,6 +283,8 @@ export class SeatLayerSeasonPickerComponent implements OnChanges {
         buyerAccessToken: this.buyerAccessToken,
         initialOperationId: this.initialOperationId,
         package: this.package,
+        openOn: this.openOn,
+        date: this.date,
         ticketsByEmail: this.ticketsByEmail,
         singleDates: this.singleDates,
         followOpening: this.followOpening,

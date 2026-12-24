@@ -245,6 +245,24 @@ describe('@seatlayer/vue SeasonPicker', () => {
     expect(constructed[1]).toMatchObject({ season: 'sea_1', followOpening: true });
   });
 
+  it('forwards `date` with `openOn`, and opens on another date when it changes', async () => {
+    const opening = ref<{ openOn?: 'dates'; date?: string }>({});
+    app = createApp(defineComponent({
+      setup: () => () => h(SeasonPicker, { season: 'sea_1', ...opening.value }),
+    }));
+    app.mount(host);
+    await nextTick();
+    expect(constructed[0]?.openOn).toBeUndefined();
+    expect(constructed[0]?.date).toBeUndefined();
+    opening.value = { openOn: 'dates', date: 'ev_may_1' };
+    await nextTick();
+    expect(constructed[1]).toMatchObject({ season: 'sea_1', openOn: 'dates', date: 'ev_may_1' });
+    opening.value = { openOn: 'dates', date: 'ev_may_2' };
+    await nextTick();
+    expect(constructed).toHaveLength(3);
+    expect(constructed[2]).toMatchObject({ openOn: 'dates', date: 'ev_may_2' });
+  });
+
   it('exposes startDatesCheckout, and throws once the picker is unmounted, as the other holds do', async () => {
     const exposed = ref<SeasonPickerExposed | null>(null);
     app = createApp(defineComponent({

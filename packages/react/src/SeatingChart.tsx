@@ -56,7 +56,7 @@ export const SeatingChart = forwardRef<SeatingChartHandle, SeatingChartProps>(
       const el = containerRef.current;
       if (!el) return;
 
-      const chart = new CoreSeatingChart(buildSeatingChartOptions(
+      const options = buildSeatingChartOptions(
         el,
         {
           event,
@@ -122,7 +122,10 @@ export const SeatingChart = forwardRef<SeatingChartHandle, SeatingChartProps>(
           onSeatViewChange: (info) => callbacks.current.onSeatViewChange?.(info),
           onBuyerViewChange: (state) => callbacks.current.onBuyerViewChange?.(state),
         },
-      ));
+      );
+      // Beside the shared list: `buildSeatingChartOptions` of 1.7.9 does not know it.
+      const initialBuyerView = callbacks.current.initialBuyerView;
+      const chart = new CoreSeatingChart({ ...options, initialBuyerView });
       chartRef.current = chart;
       void chart.render();
 

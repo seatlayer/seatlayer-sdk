@@ -169,6 +169,12 @@ export class SeatLayerSeatingChartComponent implements OnChanges {
   /** Cap on seats drawn in 3D. Read once per mount. */
   @Input() max3DSeats?: number;
 
+  /**
+   * The view the buyer sees first: `'map'` (default), `'venue3d'`, or
+   * `'chart'` for the one the floor plan chose. Read once per mount.
+   */
+  @Input() initialBuyerView?: SeatingChartOptions['initialBuyerView'];
+
   /** The buyer's selection changed. */
   @Output() readonly selectionChange: EventEmitter<SelectedSeat[]> = new EventEmitter<SelectedSeat[]>();
 
@@ -427,7 +433,7 @@ export class SeatLayerSeatingChartComponent implements OnChanges {
       const emit = <T>(emitter: EventEmitter<T>, value: T) =>
         this.zone.run(() => emitter.emit(value));
 
-      const instance = new CoreSeatingChart(buildSeatingChartOptions(
+      const options = buildSeatingChartOptions(
         element,
         {
           event: this.event,
@@ -487,7 +493,9 @@ export class SeatLayerSeatingChartComponent implements OnChanges {
           onSeatViewChange: (info) => emit(this.seatViewChange, info),
           onBuyerViewChange: (state) => emit(this.buyerViewChange, state),
         },
-      ));
+      );
+      // Beside the shared list: `buildSeatingChartOptions` of 1.7.9 does not know it.
+      const instance = new CoreSeatingChart({ ...options, initialBuyerView: this.initialBuyerView });
 
       this.chart = instance;
       void instance.render();

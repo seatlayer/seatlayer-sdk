@@ -216,6 +216,21 @@ describe('@seatlayer/angular SeasonPicker', () => {
     expect(state.constructed[1]).toMatchObject({ season: 'sea_1', followOpening: true });
   });
 
+  it('forwards `date` with `openOn`, and opens on another date when it changes', async () => {
+    const value = await makeComponent();
+    value.ngOnChanges({ season: { currentValue: 'sea_1' } });
+    expect(state.constructed[0]?.openOn).toBeUndefined();
+    expect(state.constructed[0]?.date).toBeUndefined();
+    value.openOn = 'dates';
+    value.date = 'ev_may_1';
+    value.ngOnChanges({ openOn: { currentValue: 'dates' }, date: { currentValue: 'ev_may_1' } });
+    expect(state.constructed[1]).toMatchObject({ season: 'sea_1', openOn: 'dates', date: 'ev_may_1' });
+    value.date = 'ev_may_2';
+    value.ngOnChanges({ date: { currentValue: 'ev_may_2' } });
+    expect(state.constructed).toHaveLength(3);
+    expect(state.constructed[2]).toMatchObject({ openOn: 'dates', date: 'ev_may_2' });
+  });
+
   it('delegates startDatesCheckout, and throws before the picker exists, as the other holds do', async () => {
     const value = await makeComponent();
     expect(() => value.startDatesCheckout({ buyerEmail: 'member@example.com' }))
