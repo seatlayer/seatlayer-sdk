@@ -49,6 +49,20 @@ also re-exports the plain JavaScript `SeatPickerWidget` class and the
 npm install @seatlayer/vue
 ```
 
+## Upgrading to 1.7.16
+
+It follows 1.7.15 with one repair for websites. No option, callback or price changes. Check this in your own code:
+
+- **The accessibility menu's switches.** A test or a script of yours that reads `aria-pressed` on them reads
+  `aria-checked` now.
+
+Better for every buyer:
+
+- **The accessibility menu by keyboard.** Tab goes from its button into the menu, where it went past it, and
+  a screen reader says each switch's state once.
+
+If your app also installs `@seatlayer/js` itself, move it to 1.7.16 as well.
+
 ## Upgrading to 1.7.15
 
 It follows 1.7.14. No option or callback is removed. Check these in your own code:
@@ -89,8 +103,6 @@ What changes by itself:
   and the 3D view of 1.7.14 and did not zoom them. In 3D a trackpad's two-finger scroll zooms now too.
 - **The gate.** A seat's card and its ticket name the gate to use.
 - **Very large halls** open in shorter pieces, and a press on a seat there answers sooner.
-
-If your app also installs `@seatlayer/js` itself, move it to 1.7.15 as well.
 
 ## Upgrading to 1.7.14
 
