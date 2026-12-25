@@ -40,11 +40,13 @@ export type {
   SeasonAvailability,
   SeasonBestAvailableOptions,
   SeasonCheckoutHandoff,
+  SeasonCheckoutArea,
   SeasonCheckoutSeat,
   SeasonDatesCheckoutInput,
   SeasonDatesHandoff,
   SeasonDescriptor,
   SeasonHeldOrder,
+  SeasonHeldArea,
   SeasonHeldSeat,
   SeasonOperation,
   SeasonOperationState,
@@ -61,6 +63,8 @@ export { SeatPicker as SeatPickerWidget } from '@seatlayer/js';
 // be reachable here rather than only from @seatlayer/js.
 export { attachPickerFrame } from '@seatlayer/js';
 export type { AttachPickerFrameOptions } from '@seatlayer/js';
+// What `getPickerState()` on the chart's ref returns.
+export type { SeatingChartPickerState } from '@seatlayer/js';
 
 // Organizer control room: Monitor + Inspect + bulk Block/unblock on one renderer.
 export { SeatManager } from './SeatManager';

@@ -233,6 +233,8 @@ export const SeatingChart = defineComponent({
     'section-focus': (_summary: CallbackArg<'onSectionFocus'>) => true,
     /** The buyer tapped a seat already in the selection. */
     'seat-retap': (_seat: CallbackArg<'onSeatRetap'>) => true,
+    /** Where the seat named by `setSelectionFocus` is on screen, on every camera frame. */
+    'focus-point-change': (_point: CallbackArg<'onFocusPointChange'>) => true,
     /** The view from a seat opened, or closed (`null`). */
     'seat-view-change': (_info: CallbackArg<'onSeatViewChange'>) => true,
     /** The buyer's view changed (2D, 3D, a seat). */
@@ -286,6 +288,7 @@ export const SeatingChart = defineComponent({
       const onMapStateChange = () => emit('map-state-change');
       const onSectionFocus = (summary: CallbackArg<'onSectionFocus'>) => emit('section-focus', summary);
       const onSeatRetap = (seat: CallbackArg<'onSeatRetap'>) => emit('seat-retap', seat);
+      const onFocusPointChange = (point: CallbackArg<'onFocusPointChange'>) => emit('focus-point-change', point);
       const onSeatViewChange = (info: CallbackArg<'onSeatViewChange'>) => emit('seat-view-change', info);
       const onBuyerViewChange = (state: CallbackArg<'onBuyerViewChange'>) => emit('buyer-view-change', state);
 
@@ -346,6 +349,7 @@ export const SeatingChart = defineComponent({
           onMapStateChange,
           onSectionFocus,
           onSeatRetap,
+          onFocusPointChange,
           onSeatViewChange,
           onBuyerViewChange,
         },

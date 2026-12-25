@@ -189,6 +189,10 @@ export const SeatPicker = forwardRef<SeatPickerHandle, SeatPickerProps>(
         // two fire long after it (a payment webhook can land minutes later).
         onCheckoutUnavailable: (state) => callbacks.current.onCheckoutUnavailable?.(state),
         onOrderConfirmed: (order) => callbacks.current.onOrderConfirmed?.(order),
+        // Asked on a press on a seat, long after construction too.
+        ...(options.onTicketTypePrompt ? { onTicketTypePrompt: (prompt) => callbacks.current.onTicketTypePrompt?.(prompt) } : {}),
+        ...(options.seatCard?.text
+          ? { seatCard: { ...options.seatCard, text: (seat, context) => callbacks.current.seatCard?.text?.(seat, context) } } : {}),
       });
       pickerRef.current = picker;
       let closed = false;

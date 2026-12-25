@@ -119,6 +119,7 @@ export const SeatingChart = forwardRef<SeatingChartHandle, SeatingChartProps>(
           onMapStateChange: () => callbacks.current.onMapStateChange?.(),
           onSectionFocus: (summary) => callbacks.current.onSectionFocus?.(summary),
           onSeatRetap: (seat) => callbacks.current.onSeatRetap?.(seat),
+          onFocusPointChange: (point) => callbacks.current.onFocusPointChange?.(point),
           onSeatViewChange: (info) => callbacks.current.onSeatViewChange?.(info),
           onBuyerViewChange: (state) => callbacks.current.onBuyerViewChange?.(state),
         },
