@@ -54,6 +54,51 @@ selects and **holds**, and your trusted server **books** the hold.
 npm install @seatlayer/react
 ```
 
+## Upgrading to 1.7.14
+
+It follows 1.7.9; the numbers between were never released for this package. No option or callback is removed. Check these in your own code:
+
+- **Dragging in 3D.** A mouse drag moves the venue now, as on the map; it turned it before. The right or
+  middle button, Shift, Ctrl or the Rotate button turn it. `touchNavigation3D="classic"` keeps the old way.
+- **The first view.** `initialBuyerView` on `SeatingChart` takes effect now. 1.7.9 opened on the map all the
+  same.
+- **Filters in 3D.** The price, accessibility and restricted-view filters of `SeatingChart` work in
+  its 3D view too. What they leave out is dimmed, and `setFloor('all')` shows every level there.
+- **A light page.** Where the map stands on a light ground, the 3D view and its buttons are light
+  too. A page that sets `mode` in its `theme` keeps that mode. A theatre, a cinema or a club stays dark
+  where neither the page nor the floor plan names a colour.
+
+New, and off unless you set them:
+
+- **3D ready ahead.** `prepare3D` on `SeatPicker`, `true` or a function of the number of seats, makes
+  3D ready while the buyer looks at the map. It downloads about 330 kB for buyers who never open 3D
+  too, so answer by the size of the hall.
+- **Slow devices.** `leaveSlow3D` on `SeatPicker` gives a 3D view that the device draws too slowly
+  back to the map.
+- **How seats appear.** `loadingReveal` on `SeatPicker` also takes a function of the number of seats, for
+  example `(seats) => (seats >= 20_000 ? 'viewport' : 'progressive')`.
+
+What changes by itself:
+
+- **While the map loads,** the page shows this venue's own blocks where the map will stand.
+- **3D opens sooner** on a page that starts in it, and has the row letters, the seat numbers and the
+  names of the areas. Arrow keys go from seat to seat, and Enter picks. A seat's card shows the view
+  from that seat.
+- **Best seats and wheelchair spaces.** "Find best seats" offers wheelchair spaces and companion seats to
+  buyers who ask for them, and to others only when nothing else is left.
+- **Sports fields and race tracks** of a floor plan are drawn on the map and in 3D. An older version shows a
+  plain floor there; its seats work.
+- **After a lost connection** the buyer has the held seats back a few seconds after the line is there
+  again. A page that loads again in the same tab keeps its place in the waiting line.
+- **A suite on request** opens a short form, and the organizer answers by email. Until now it read as
+  taken.
+- **A screen reader** hears the number of tickets and the price when they change, and the keyboard
+  stays where the buyer goes on.
+- **More words in the buyer's language:** the limit on held seats and a pause of the service in all 43
+  languages.
+
+If your app also installs `@seatlayer/js` itself, move it to 1.7.14 as well.
+
 ## Upgrading to 1.7.9
 
 Some options are new, and no option or callback is removed. Check these in your own code:
