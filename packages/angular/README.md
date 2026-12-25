@@ -989,6 +989,8 @@ The Season picker takes the same three 3D props as the seating chart:
 address; it is read when the picker opens.
 `initialBuyerView` (`'map'` or `'venue3d'`) sets the view the buyer sees first;
 left out, the floor plan decides.
+`loadingReveal` says how the map's seats arrive; `'viewport'` builds only those round
+the view, for a hall of tens of thousands of seats. Both are read when the picker opens.
 
 The picker opens on step 1, the package with its dates and prices. Bind
 `package="spl_half"` (the package's key) to open on that package instead of the

@@ -222,6 +222,15 @@ describe('@seatlayer/angular SeatingChart — rebuild policy', () => {
     }
   });
 
+  it('forwards how the seats arrive, and never rebuilds on it', async () => {
+    const component = await makeComponent({ event: 'ev_1', loadingReveal: 'viewport' });
+    component.ngOnChanges(changes('event'));
+    expect(constructed[0]).toMatchObject({ loadingReveal: 'viewport' });
+    component.loadingReveal = 'plain';
+    component.ngOnChanges(changes('loadingReveal'));
+    expect(constructed).toHaveLength(1);
+  });
+
   it('sends the three 3D options as undefined when the host sets none', async () => {
     const component = await makeComponent({ event: 'ev_1' });
     component.ngOnChanges(changes('event'));

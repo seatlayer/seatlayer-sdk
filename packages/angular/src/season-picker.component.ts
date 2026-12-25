@@ -120,6 +120,8 @@ export class SeatLayerSeasonPickerComponent implements OnChanges {
   @Input() discountCode?: string;
   /** The view the buyer sees first: `'map'` or `'venue3d'`. Left out, the floor plan decides. Read when the picker opens. */
   @Input() initialBuyerView?: SeasonPickerOptions['initialBuyerView'];
+  /** How the map's seats arrive; `'viewport'` builds only those round the view of a very large hall. Read when the picker opens. */
+  @Input() loadingReveal?: SeasonPickerOptions['loadingReveal'];
 
   /** The standing crowd in 3D, drawn by default; false turns it off. Changing it rebuilds. */
   @Input() enable3DCrowd?: boolean;
@@ -292,6 +294,7 @@ export class SeatLayerSeasonPickerComponent implements OnChanges {
         discountCode: this.discountCode,
         enable3D: this.enable3D,
         initialBuyerView: this.initialBuyerView,
+        loadingReveal: this.loadingReveal,
         enable3DCrowd: this.enable3DCrowd,
         touchNavigation3D: this.touchNavigation3D,
         fetch: this.fetch,
