@@ -53,7 +53,7 @@ const ANGULAR_METHOD_NAMES: Record<string, string> = {
 
 /** Handle methods declared `: void` — they forward the call and return nothing. */
 const VOID_METHODS = new Set<string>([
-  'setSeatTier', 'setFloor', 'setColorblindSafe', 'zoomIn', 'zoomOut', 'zoomToFit',
+  'setSeatTier', 'setCategoryFilter', 'focusSection', 'overview', 'setSelectionFocus', 'setFloor', 'setColorblindSafe', 'zoomIn', 'zoomOut', 'zoomToFit',
   'deselectObjects', 'clearSelection', 'deselectCategories', 'setSelectableObjects',
   'setMaxSelection',
 ]);
@@ -83,6 +83,7 @@ async function makeComponent(inputs: Record<string, unknown> = {}): Promise<Comp
     'selectedObjectUnavailable', 'selectionValidityChange', 'selectionValid',
     'selectionInvalid', 'selectionLimit', 'connectionChange', 'statusChange', 'salesClosed',
     'viewChange', 'mapStateChange', 'sectionFocus', 'seatRetap', 'seatViewChange', 'buyerViewChange',
+    'focusPointChange',
   ]) {
     if (!(output in component)) component[output] = { emit: vi.fn() };
   }
@@ -145,6 +146,12 @@ describe('@seatlayer/angular SeatingChart — handle forwarding', () => {
 
     (component.bestAvailable as (a: number, b?: string) => unknown).call(component, 4, 'vip');
     expect(calls.at(-1)).toEqual({ method: 'bestAvailable', args: [4, 'vip'] });
+
+    (component.replaceTableQuantity as (a: string, b: number, c?: number) => unknown).call(component, 'T1', 6, 900);
+    expect(calls.at(-1)).toEqual({ method: 'replaceTableQuantity', args: ['T1', 6, 900] });
+
+    (component.setCategoryFilter as (a: string[] | null, b?: boolean) => void).call(component, ['vip'], true);
+    expect(calls.at(-1)).toEqual({ method: 'setCategoryFilter', args: [['vip'], true] });
   });
 
   it('answers an empty value instead of throwing before the chart is built', async () => {
@@ -242,7 +249,7 @@ describe('@seatlayer/angular SeatingChart — rebuild policy', () => {
       onSalesClosed: 'salesClosed', onViewChange: 'viewChange',
       onMapStateChange: 'mapStateChange', onSectionFocus: 'sectionFocus',
       onSeatRetap: 'seatRetap', onSeatViewChange: 'seatViewChange',
-      onBuyerViewChange: 'buyerViewChange',
+      onBuyerViewChange: 'buyerViewChange', onFocusPointChange: 'focusPointChange',
     };
     const spies = Object.fromEntries(Object.values(outputs).map((name) => [name, { emit: vi.fn() }]));
     const component = await makeComponent({ event: 'ev_1', ...values, ...spies });

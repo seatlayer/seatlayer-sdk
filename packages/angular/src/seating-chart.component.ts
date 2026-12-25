@@ -26,6 +26,7 @@ import {
   type GAAreaAvailability,
   type SeatHoverDetails,
   type PickerSelectionValidity,
+  type SeatingChartPickerState,
   type PickerSelectionValidator,
   type BuyerAccessToken,
   type BuyerAccessTokenProvider,
@@ -252,6 +253,10 @@ export class SeatLayerSeatingChartComponent implements OnChanges {
   @Output() readonly seatRetap: EventEmitter<CallbackArg<'onSeatRetap'>> =
     new EventEmitter<CallbackArg<'onSeatRetap'>>();
 
+  /** Where the seat named by `setSelectionFocus` is on screen, on every camera frame. */
+  @Output() readonly focusPointChange: EventEmitter<CallbackArg<'onFocusPointChange'>> =
+    new EventEmitter<CallbackArg<'onFocusPointChange'>>();
+
   /** The view from a seat opened, or closed (`null`). */
   @Output() readonly seatViewChange: EventEmitter<CallbackArg<'onSeatViewChange'>> =
     new EventEmitter<CallbackArg<'onSeatViewChange'>>();
@@ -379,6 +384,46 @@ export class SeatLayerSeatingChartComponent implements OnChanges {
     this.handle.setSeatTier(seatId, tierId);
   }
 
+  /** Set the guest count of a chosen table that is not held yet. False where the table can't take it. */
+  setTableQuantity(label: string, quantity: number): boolean {
+    return this.handle.setTableQuantity(label, quantity);
+  }
+
+  /** Change the guest count of a held table, in one step. `null` when refused: the hold stays as it was. */
+  replaceTableQuantity(label: string, quantity: number, ttlMs?: number): Promise<HoldResult | null> {
+    return this.handle.replaceTableQuantity(label, quantity, ttlMs);
+  }
+
+  /** Everything your own controls round the map show, read at once. `null` before the chart is built. */
+  getPickerState(): SeatingChartPickerState | null {
+    return this.handle.getPickerState();
+  }
+
+  /** Show only these price categories; `null` shows all again. `focus` also moves the camera to them. */
+  setCategoryFilter(categoryKeys: string[] | null, focus?: boolean): void {
+    this.handle.setCategoryFilter(categoryKeys, focus);
+  }
+
+  /** Move the camera to one section, by its id. */
+  focusSection(sectionId: string): void {
+    this.handle.focusSection(sectionId);
+  }
+
+  /** Leave the section and show the whole venue again. */
+  overview(): void {
+    this.handle.overview();
+  }
+
+  /** Mark a selected seat as the one your own card asks about; `null` clears it. */
+  setSelectionFocus(seatId: string | null): void {
+    this.handle.setSelectionFocus(seatId);
+  }
+
+  /** Open the view from one seat. */
+  openSeatView(seatId: string): Promise<void> {
+    return this.handle.openSeatView(seatId);
+  }
+
   /** Floors of a multi-floor chart. Empty before the first render. */
   getFloors(): { id: string; name: string }[] {
     return this.handle.getFloors();
@@ -490,6 +535,7 @@ export class SeatLayerSeatingChartComponent implements OnChanges {
           onMapStateChange: () => this.zone.run(() => this.mapStateChange.emit()),
           onSectionFocus: (summary) => emit(this.sectionFocus, summary),
           onSeatRetap: (seat) => emit(this.seatRetap, seat),
+          onFocusPointChange: (point) => emit(this.focusPointChange, point),
           onSeatViewChange: (info) => emit(this.seatViewChange, info),
           onBuyerViewChange: (state) => emit(this.buyerViewChange, state),
         },

@@ -245,6 +245,7 @@ describe('SeatingChart prop forwarding', () => {
       onConnectionChange: vi.fn(), onStatusChange: vi.fn(), onSalesClosed: vi.fn(),
       onViewChange: vi.fn(), onMapStateChange: vi.fn(), onSectionFocus: vi.fn(),
       onSeatRetap: vi.fn(), onSeatViewChange: vi.fn(), onBuyerViewChange: vi.fn(),
+      onFocusPointChange: vi.fn(),
     };
     mount({ event: 'summer-gala', ...values }, listeners);
     await nextTick();

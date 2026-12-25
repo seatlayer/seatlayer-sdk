@@ -49,6 +49,49 @@ also re-exports the plain JavaScript `SeatPickerWidget` class and the
 npm install @seatlayer/vue
 ```
 
+## Upgrading to 1.7.15
+
+It follows 1.7.14. No option or callback is removed. Check these in your own code:
+
+- **The seat card's parts.** The card of a pressed seat is new, and so are the names of its parts. If your
+  page has styles of its own for it, look at them again.
+- **A third view.** `getBuyerView()` and `onBuyerViewChange` on `SeatPickerWidget` can also say `'list'`.
+- **After a release.** `@selection-change` on `SeatingChart` fires after `release()` and
+  `releaseLabels()` too, with the seats that are still chosen.
+- **Standing places in a Season.** A Season on a floor plan with standing areas can sell places there. They
+  are in `areas` of the checkout handoff, beside `seats`: show and charge both.
+
+New, and off unless you use them:
+
+- **Your own controls round the map,** on the template ref of `SeatingChart`. `getPickerState()` reads
+  the selection, prices, floors, sections, filter and hold at once. `setCategoryFilter()` shows only some
+  price categories, `focusSection()` and `overview()` move the map, and `openSeatView()` opens the view from
+  a seat. `setSelectionFocus()` marks the seat your own card asks about, and `@focus-point-change` says
+  where it is on screen.
+- **Guests at a table.** `setTableQuantity()` sets the number of guests of a chosen table, and
+  `replaceTableQuantity()` changes it on a held one, in one step.
+- **The seat card in your words.** `seatCard` on `SeatPickerWidget` leaves out parts of the card (`show`) and adds
+  one or two lines of your own (`text`).
+- **Your own window for ticket types.** `onTicketTypePrompt` on `SeatPickerWidget`: return `true`, ask the buyer
+  yourself, and call `confirm(tierId)` or `cancel()`.
+- **One press with a mouse.** `confirmSelection: 'touch'` on `SeatPickerWidget` asks on a phone and with a
+  keyboard. A press with a mouse puts the seat into the cart at once.
+
+What changes by itself:
+
+- **A new seat card** shows the view from the seat, its name and its price at a glance. "Seats together"
+  takes several seats side by side in one go.
+- **A list of all seats.** "List" stands beside Map and 3D: sections, rows and seats as buttons, for people
+  who use a keyboard or a screen reader and for anybody who likes a list.
+- **Resale seats say so.** A seat that its holder sells on carries two arrows on the map, and the card, the
+  list and the cart say "Resale".
+- **A mouse zooms at every size of the browser.** With the browser enlarged to 125%, the wheel moved the map
+  and the 3D view of 1.7.14 and did not zoom them. In 3D a trackpad's two-finger scroll zooms now too.
+- **The gate.** A seat's card and its ticket name the gate to use.
+- **Very large halls** open in shorter pieces, and a press on a seat there answers sooner.
+
+If your app also installs `@seatlayer/js` itself, move it to 1.7.15 as well.
+
 ## Upgrading to 1.7.14
 
 It follows 1.7.9; the numbers between were never released for this package. No option or callback is removed. Check these in your own code:
@@ -1014,6 +1057,7 @@ chart mid-selection.
 | `@deck-tap` | `string` (floor id) |
 | `@hint` | `string \| null`: `null` clears the hint |
 | `@seat-hover` | `SeatHoverDetails \| null`: `null` when the pointer leaves |
+| `@focus-point-change` | `{ seatId, x, y }`: where the seat named by `setSelectionFocus` is on screen |
 | `@access-expired` | `BuyerAccessExpiredEvent` |
 | `@access-unavailable` | `BuyerAccessUnavailableEvent` |
 | `@selected-object-unavailable` | `SelectedObjectUnavailableEvent` |
@@ -1026,7 +1070,9 @@ Everything on the template ref, typed as `SeatingChartExposed`:
 `bestAvailable` · `release` · `releaseLabels` · `getSelection` · `setSeatTier` ·
 `selectObjects` · `deselectObjects` · `clearSelection` · `selectCategories` ·
 `deselectCategories` · `setSelectableObjects` · `setMaxSelection` ·
-`getSelectionValidity` ·
+`getSelectionValidity` · `setTableQuantity` · `replaceTableQuantity` ·
+`getPickerState` · `setCategoryFilter` · `focusSection` · `overview` ·
+`setSelectionFocus` · `openSeatView` ·
 `getFloors` · `setFloor` · `setColorblindSafe` · `zoomIn` · `zoomOut` ·
 `zoomToFit` · `refreshAccess`
 

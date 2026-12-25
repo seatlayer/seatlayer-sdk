@@ -161,6 +161,21 @@ describe('SeatPicker prop forwarding', () => {
     expect(imperativeCalls).toContainEqual({ method: 'destroy', args: [] });
   });
 
+  it('asks the newest ticket type prompt and card words, not the ones it was built with', async () => {
+    const props = (say: string) => ({ onTicketTypePrompt: () => say === 'new', seatCard: { show: { gate: false }, text: () => say } });
+    const options = await mountWith(props('old'));
+    const { SeatPicker } = await import('../src/SeatPicker');
+    await act(async () => { root.render(createElement(SeatPicker, { event: 'evt_test', ...props('new') } as never)); });
+    expect(constructorCalls).toHaveLength(1);
+    expect((options.onTicketTypePrompt as () => boolean)()).toBe(true);
+    const { show, text } = options.seatCard as { show: unknown; text: () => string };
+    expect([show, text()]).toEqual([{ gate: false }, 'new']);
+    root.unmount();
+    root = createRoot(container);
+    constructorCalls.length = 0;
+    expect(await mountWith({})).not.toHaveProperty('onTicketTypePrompt');
+  });
+
   it('keeps React-only props out of the core options', async () => {
     const options = await mountWith({ className: 'w-full', style: { height: 400 } });
     expect(options).not.toHaveProperty('className');
