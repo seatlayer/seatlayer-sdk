@@ -146,6 +146,8 @@ export const SeasonPicker = defineComponent({
     discountCode: { type: String, default: undefined },
     /** The view the buyer sees first: `'map'` or `'venue3d'`. Left out, the floor plan decides. Read when the picker opens. */
     initialBuyerView: { type: String as PropType<SeasonPickerOptions['initialBuyerView']>, default: undefined },
+    /** How the map's seats arrive; `'viewport'` builds only those round the view of a very large hall. Read when the picker opens. */
+    loadingReveal: { type: [String, Function] as PropType<SeasonPickerOptions['loadingReveal']>, default: undefined },
     /** The standing crowd in 3D, drawn by default; false turns it off. Changing it rebuilds. */
     enable3DCrowd: { type: Boolean, default: undefined },
     /** How fingers move the 3D view: `'map'` (default) or `'classic'`. Changing it rebuilds. */
@@ -212,6 +214,7 @@ export const SeasonPicker = defineComponent({
         discountCode: props.discountCode,
         enable3D: props.enable3D,
         initialBuyerView: props.initialBuyerView,
+        loadingReveal: props.loadingReveal,
         enable3DCrowd: props.enable3DCrowd,
         touchNavigation3D: props.touchNavigation3D,
         fetch: props.fetch,

@@ -98,6 +98,15 @@ describe('SeatingChart prop forwarding', () => {
     }
   });
 
+  it('forwards how the seats arrive, and never rebuilds on it', async () => {
+    const { SeatingChart } = await import('../src/SeatingChart');
+    const reveal = (seats: number) => (seats > 40_000 ? 'viewport' as const : 'progressive' as const);
+    await act(async () => root.render(createElement(SeatingChart, { event: 'ev_1', loadingReveal: reveal })));
+    expect(constructed[0]).toMatchObject({ loadingReveal: reveal });
+    await act(async () => root.render(createElement(SeatingChart, { event: 'ev_1', loadingReveal: 'plain' })));
+    expect(constructed).toHaveLength(1);
+  });
+
   it('sends the three 3D options as undefined when the host sets none', async () => {
     const { SeatingChart } = await import('../src/SeatingChart');
     await act(async () => {

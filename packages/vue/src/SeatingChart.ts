@@ -184,6 +184,8 @@ export const SeatingChart = defineComponent({
       type: String as PropType<SeatingChartOptions['initialBuyerView']>,
       default: undefined,
     },
+    /** How the map's seats arrive; `'viewport'` builds only those round the view of a very large hall. Read once per mount. */
+    loadingReveal: { type: [String, Function] as PropType<SeatingChartOptions['loadingReveal']>, default: undefined },
   },
 
   emits: {
@@ -354,8 +356,9 @@ export const SeatingChart = defineComponent({
           onBuyerViewChange,
         },
       );
-      // Beside the shared list: `buildSeatingChartOptions` of 1.7.9 does not know it.
-      const instance = new CoreSeatingChart({ ...options, initialBuyerView: props.initialBuyerView });
+      // Beside the shared list: `buildSeatingChartOptions` of 1.7.9 does not know them.
+      const { initialBuyerView, loadingReveal } = props;
+      const instance = new CoreSeatingChart({ ...options, initialBuyerView, loadingReveal });
 
       chart.value = instance;
       void instance.render();

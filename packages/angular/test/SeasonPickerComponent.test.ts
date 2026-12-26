@@ -172,6 +172,16 @@ describe('@seatlayer/angular SeasonPicker', () => {
     expect(state.constructed).toHaveLength(1);
   });
 
+  it('forwards how the seats arrive, and never rebuilds on it', async () => {
+    const value = await makeComponent();
+    value.loadingReveal = 'viewport';
+    value.ngOnChanges({ season: { currentValue: 'sea_1' } });
+    expect(state.constructed[0]).toMatchObject({ loadingReveal: 'viewport' });
+    value.loadingReveal = 'plain';
+    value.ngOnChanges({ loadingReveal: { currentValue: 'plain' } });
+    expect(state.constructed).toHaveLength(1);
+  });
+
   it('sends the three 3D options as undefined when the host sets none', async () => {
     const value = await makeComponent();
     value.ngOnChanges({ season: { currentValue: 'sea_1' } });

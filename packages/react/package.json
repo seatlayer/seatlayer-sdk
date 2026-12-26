@@ -1,6 +1,6 @@
 {
   "name": "@seatlayer/react",
-  "version": "1.7.15",
+  "version": "1.7.17",
   "description": "SeatLayer's official React seating chart and seat map SDK: live availability, seat selection, temporary holds, and a typed TypeScript API for ticketing apps.",
   "license": "MIT",
   "author": {
@@ -25,6 +25,9 @@
     "*": {
       "manager": [
         "./dist/manager.d.ts"
+      ],
+      "designer": [
+        "./dist/designer.d.ts"
       ]
     }
   },
@@ -47,6 +50,16 @@
       "require": {
         "types": "./dist/manager.d.cts",
         "default": "./dist/manager.cjs"
+      }
+    },
+    "./designer": {
+      "import": {
+        "types": "./dist/designer.d.ts",
+        "default": "./dist/designer.js"
+      },
+      "require": {
+        "types": "./dist/designer.d.cts",
+        "default": "./dist/designer.cjs"
       }
     }
   },
@@ -77,8 +90,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@seatlayer/core": "1.7.15",
-    "@seatlayer/js": "1.7.15"
+    "@seatlayer/core": "1.7.17",
+    "@seatlayer/js": "1.7.17"
   },
   "peerDependencies": {
     "react": ">=17.0.0"

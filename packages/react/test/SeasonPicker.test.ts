@@ -182,6 +182,15 @@ describe('@seatlayer/react SeasonPicker', () => {
     expect(constructed).toHaveLength(1);
   });
 
+  it('forwards how the seats arrive, and never rebuilds on it', async () => {
+    const { SeasonPicker } = await import('../src/SeasonPicker');
+    const reveal = (seats: number) => (seats > 40_000 ? 'viewport' as const : 'progressive' as const);
+    await act(async () => root.render(createElement(SeasonPicker, { season: 'sea_1', loadingReveal: reveal })));
+    expect(constructed[0]).toMatchObject({ loadingReveal: reveal });
+    await act(async () => root.render(createElement(SeasonPicker, { season: 'sea_1', loadingReveal: 'plain' })));
+    expect(constructed).toHaveLength(1);
+  });
+
   it('sends none of the three 3D options when the host sets none', async () => {
     const { SeasonPicker } = await import('../src/SeasonPicker');
     await act(async () => root.render(createElement(SeasonPicker, { season: 'sea_1' })));

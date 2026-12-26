@@ -176,6 +176,9 @@ export class SeatLayerSeatingChartComponent implements OnChanges {
    */
   @Input() initialBuyerView?: SeatingChartOptions['initialBuyerView'];
 
+  /** How the map's seats arrive; `'viewport'` builds only those round the view of a very large hall. Read once per mount. */
+  @Input() loadingReveal?: SeatingChartOptions['loadingReveal'];
+
   /** The buyer's selection changed. */
   @Output() readonly selectionChange: EventEmitter<SelectedSeat[]> = new EventEmitter<SelectedSeat[]>();
 
@@ -540,8 +543,9 @@ export class SeatLayerSeatingChartComponent implements OnChanges {
           onBuyerViewChange: (state) => emit(this.buyerViewChange, state),
         },
       );
-      // Beside the shared list: `buildSeatingChartOptions` of 1.7.9 does not know it.
-      const instance = new CoreSeatingChart({ ...options, initialBuyerView: this.initialBuyerView });
+      // Beside the shared list: `buildSeatingChartOptions` of 1.7.9 does not know them.
+      const { initialBuyerView, loadingReveal } = this;
+      const instance = new CoreSeatingChart({ ...options, initialBuyerView, loadingReveal });
 
       this.chart = instance;
       void instance.render();

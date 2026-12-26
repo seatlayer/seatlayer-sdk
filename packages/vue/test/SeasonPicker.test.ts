@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createApp, defineComponent, h, nextTick, ref, type App } from 'vue';
+import { createApp, defineComponent, h, nextTick, ref, shallowRef, type App } from 'vue';
 import type { SeasonPickerExposed } from '../src/SeasonPicker';
 
 const constructed: Array<Record<string, unknown>> = [];
@@ -184,6 +184,18 @@ describe('@seatlayer/vue SeasonPicker', () => {
     await nextTick();
     expect(constructed[0]).toMatchObject({ discountCode: 'SPRING10' });
     discountCode.value = 'OTHER';
+    await nextTick();
+    expect(constructed).toHaveLength(1);
+  });
+
+  it('forwards how the seats arrive, and never rebuilds on it', async () => {
+    const byCount = (seats: number) => (seats > 40_000 ? 'viewport' as const : 'progressive' as const);
+    const reveal = shallowRef<'plain' | typeof byCount>(byCount);
+    app = createApp(defineComponent({ setup: () => () => h(SeasonPicker, { season: 'sea_1', loadingReveal: reveal.value }) }));
+    app.mount(host);
+    await nextTick();
+    expect(constructed[0]).toMatchObject({ loadingReveal: byCount });
+    reveal.value = 'plain';
     await nextTick();
     expect(constructed).toHaveLength(1);
   });

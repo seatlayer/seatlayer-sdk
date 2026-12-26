@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
-import { defineComponent, h, nextTick, ref } from 'vue';
+import { defineComponent, h, nextTick, ref, shallowRef } from 'vue';
 import { createApp, type App } from 'vue';
 
 /**
@@ -216,6 +216,18 @@ describe('SeatingChart prop forwarding', () => {
     expect(constructorCalls).toHaveLength(4);
     expect(constructorCalls[3]).toMatchObject({ touchNavigation3D: 'map' });
     expect(destroyCalls).toHaveLength(3);
+  });
+
+  it('forwards how the seats arrive, and never rebuilds on it', async () => {
+    const byCount = (seats: number) => (seats > 40_000 ? 'viewport' as const : 'progressive' as const);
+    const reveal = shallowRef<'plain' | typeof byCount>(byCount);
+    app = createApp(defineComponent({ setup: () => () => h(SeatingChart, { event: 'summer-gala', loadingReveal: reveal.value }) }));
+    app.mount(host);
+    await nextTick();
+    expect(constructorCalls[0]).toMatchObject({ loadingReveal: byCount });
+    reveal.value = 'plain';
+    await nextTick();
+    expect(constructorCalls).toHaveLength(1);
   });
 
   it('sends the three 3D options as undefined when the host sets none', async () => {
