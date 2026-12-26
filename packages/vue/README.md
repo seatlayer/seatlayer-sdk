@@ -49,6 +49,38 @@ also re-exports the plain JavaScript `SeatPickerWidget` class and the
 npm install @seatlayer/vue
 ```
 
+## Upgrading to 1.7.17
+
+It follows 1.7.15; 1.7.16 was never released for this package. No option or callback is removed. Check these in your own code:
+
+- **Your own ticket card.** While an offer runs, `getPickerState()` on `SeatingChart` gives ticket types and
+  standing areas at the price the buyer pays. It gave the full price before.
+- **The accessibility menu's switches.** A test or a script of yours that reads `aria-pressed` on them reads
+  `aria-checked` now.
+- **Your own styles for the seat list.** A section's name and its price share a box, `.sl-list-text`, that wraps.
+
+New, and off unless you use them:
+
+- **Very large halls.** `loadingReveal` works on `SeatingChart` and `SeasonPicker`. `'viewport'` builds only the seats
+  round the view.
+
+What changes by itself:
+
+- **A Season's seat has the seat card.** It shows the view from the seat and one price for every date. The
+  buyer can leave dates out there, and the price follows.
+- **Pictures in 3D.** 3D asks for the pictures of a floor plan only from addresses that the map itself allows.
+  This is a good reason to update from 1.7.14 or 1.7.15.
+- **A lost line while seats are held.** The map asks once more by itself and never holds twice, and a buyer is
+  no longer told that their own seats were taken.
+- **The map.** A curved block carries its name in its middle, and seats at the ends of an oval stadium see the
+  field in 3D.
+- **On a phone.** Two fingers beside a ticket sheet no longer enlarge the whole page. In 3D, the card of a seat
+  low in the view opens whole; half of it was cut off.
+- **The accessibility menu by keyboard.** Tab goes from its button into the menu, where it went past it, and
+  a screen reader says each switch's state once.
+
+If your app also installs `@seatlayer/js` itself, move it to 1.7.17 as well.
+
 ## Upgrading to 1.7.15
 
 It follows 1.7.14. No option or callback is removed. Check these in your own code:
@@ -89,8 +121,6 @@ What changes by itself:
   and the 3D view of 1.7.14 and did not zoom them. In 3D a trackpad's two-finger scroll zooms now too.
 - **The gate.** A seat's card and its ticket name the gate to use.
 - **Very large halls** open in shorter pieces, and a press on a seat there answers sooner.
-
-If your app also installs `@seatlayer/js` itself, move it to 1.7.15 as well.
 
 ## Upgrading to 1.7.14
 
