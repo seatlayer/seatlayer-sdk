@@ -41,7 +41,7 @@ vi.mock('@seatlayer/js', () => ({
 
 type Component = Record<string, unknown> & {
   ngOnChanges(changes: Record<string, unknown>): void;
-  holdSameSeat(labels: readonly string[], operationId: string, priceTypes?: unknown): Promise<unknown>;
+  holdSameSeat(labels: readonly string[], operationId: string, priceTypes?: unknown, tableGuests?: unknown): Promise<unknown>;
   holdBestAvailable(qty: number, operationId: string, options?: unknown): Promise<unknown>;
   markBooked(): Promise<boolean>;
   getDescriptor(): unknown;
@@ -100,7 +100,7 @@ describe('@seatlayer/angular SeasonPicker', () => {
     expect(state.calls.filter((call) => call.method === 'destroy')).toHaveLength(1);
   });
 
-  it('forwards priceTypes, rebuilds when they change, and passes a type map to holdSameSeat', async () => {
+  it('forwards priceTypes, rebuilds when they change, and passes a type map and the guests of a table to holdSameSeat', async () => {
     const component = await makeComponent();
     component.priceTypes = ['adult', 'child'];
     component.ngOnChanges({ season: { currentValue: 'sea_1' }, priceTypes: { currentValue: ['adult', 'child'] } });
@@ -111,7 +111,10 @@ describe('@seatlayer/angular SeasonPicker', () => {
     expect(state.constructed[1]).toMatchObject({ priceTypes: ['adult', 'child', 'senior'] });
     await component.holdSameSeat(['A-1', 'A-2'], 'sop_1', { 'A-2': 'child' });
     expect(state.calls.filter((call) => call.method === 'holdSameSeat').at(-1)?.args)
-      .toEqual([['A-1', 'A-2'], 'sop_1', { 'A-2': 'child' }]);
+      .toEqual([['A-1', 'A-2'], 'sop_1', { 'A-2': 'child' }, undefined]);
+    await component.holdSameSeat(['13', 'A-2'], 'sop_2', { 'A-2': 'child' }, { 13: 4 });
+    expect(state.calls.filter((call) => call.method === 'holdSameSeat').at(-1)?.args)
+      .toEqual([['13', 'A-2'], 'sop_2', { 'A-2': 'child' }, { 13: 4 }]);
   });
 
   it('forwards `package`, and opens on another package when it changes', async () => {
