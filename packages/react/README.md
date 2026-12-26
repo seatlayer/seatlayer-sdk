@@ -36,10 +36,13 @@ selects and **holds**, and your trusted server **books** the hold.
 - `SeatManager`: the organizer control room, for dashboards that monitor and
   block live inventory.
 - `EmbeddedDesigner`: a hosted chart Designer inside your own application.
+- `DesignerButton` and `openDesigner`, from `@seatlayer/react/designer`: one button that opens the Designer
+  over your page.
 - `SeatPickerWidget` and `attachPickerFrame`: the framework-agnostic modal and
   iframe helpers, re-exported so a React host depends on this package alone.
 - TypeScript declarations for ESM (`dist/index.d.ts`) and CommonJS
-  (`dist/index.d.cts`), plus the `@seatlayer/react/manager` subpath.
+  (`dist/index.d.cts`), plus the `@seatlayer/react/manager` and
+  `@seatlayer/react/designer` subpaths.
 
 ## Requirements
 
@@ -1194,6 +1197,32 @@ and the ref's `setMarkedObjects(labels)` does the same.
 Token rotation and tool changes preserve the live renderer, camera, selection,
 WebSocket, and DOM. The component responds to its own container, including
 compact embeds, and the buyer SDK remains unchanged when manager options are off.
+
+## A button that opens the Designer
+
+One button for the people who set up events on your site. A press opens the
+Designer over your page; after a publish it saves, closes and tells you which
+chart is ready.
+
+```tsx
+import { DesignerButton } from '@seatlayer/react/designer';
+
+<DesignerButton
+  session={`/api/designer-session?venue=${venue.id}`} // an address on YOUR server
+  onClose={({ chartId, published }) => {
+    if (published) refreshVenue(chartId);
+  }}
+/>
+```
+
+`session` is an address on your own server, or a function that returns a
+session. Your server checks who is signed in and which chart they may edit,
+requests a session from SeatLayer with `sk_…`, and answers with it. The SDK asks
+again, with `{ reason: 'renew', chartId, workspaceId }`, before the session ends.
+Never put the secret key in browser code. The
+[`@seatlayer/js` README](https://www.npmjs.com/package/@seatlayer/js) lists every
+option. For a button of your own, call `openDesigner({ session })` from its
+`onClick`; it is exported from the same subpath.
 
 ## Embed the chart Designer
 

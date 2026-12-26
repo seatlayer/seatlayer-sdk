@@ -25,6 +25,9 @@
     "*": {
       "manager": [
         "./dist/manager.d.ts"
+      ],
+      "designer": [
+        "./dist/designer.d.ts"
       ]
     }
   },
@@ -47,6 +50,16 @@
       "require": {
         "types": "./dist/manager.d.cts",
         "default": "./dist/manager.cjs"
+      }
+    },
+    "./designer": {
+      "import": {
+        "types": "./dist/designer.d.ts",
+        "default": "./dist/designer.js"
+      },
+      "require": {
+        "types": "./dist/designer.d.cts",
+        "default": "./dist/designer.cjs"
       }
     }
   },
