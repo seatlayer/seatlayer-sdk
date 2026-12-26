@@ -58,15 +58,13 @@ The component is **standalone**: import it directly, no NgModule needed.
 Every release is in the [changelog](https://docs.seatlayer.io/changelog/). What to check in your own code, for every
 version, is in the [upgrade notes](https://github.com/seatlayer/seatlayer-sdk/blob/main/packages/angular/UPGRADING.md).
 
-From 1.7.17 to 1.7.18 no option or callback is removed. Check these:
+From 1.7.18 to 1.7.19 no option or callback is removed. Check these:
 
-- **A plain mouse drag in 3D turns the venue.** From 1.7.14 to 1.7.17 it moved the view. A buyer still moves it with the
-  Move button, with Shift, or with the right button. With `touchNavigation3D` set to `'classic'` the
-  turning is as it was.
-- **A Season on your own checkout.** A Season can sell whole tables now. A held table is one entry in the handoff's
-  `seats`, with `quantity` for its guests: charge the package price for each guest.
+- **Your own styles or tests for the cart of the Season picker.** `.sl-chip-when`, `.sl-chip-dates`, `.sl-chip-date` and the
+  "Held" word on `.sl-ticket-state` are gone. New are `.sl-cart-row`, `.sl-cart-seats`, `.sl-cart-lines` and
+  `.sl-cart-when`. `.sl-chip` with its `data-seat` and its buttons is unchanged.
 
-If your app also installs `@seatlayer/js` itself, move it to 1.7.18 as well.
+If your app also installs `@seatlayer/js` itself, move it to 1.7.19 as well.
 
 ## Quick start
 

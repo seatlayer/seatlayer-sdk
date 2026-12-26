@@ -4,6 +4,30 @@ What to check in your own code, what is new and what changes by itself, for ever
 first. Coming from an older version, read each part above it. The [changelog](https://docs.seatlayer.io/changelog/)
 has every release of SeatLayer.
 
+## Upgrading to 1.7.19
+
+It follows 1.7.18. No option or callback is removed. Check these in your own code:
+
+- **Your own styles or tests for the cart of `SeasonPicker`.** `.sl-chip-when`, `.sl-chip-dates`, `.sl-chip-date` and the
+  "Held" word on `.sl-ticket-state` are gone. New are `.sl-cart-row`, `.sl-cart-seats`, `.sl-cart-lines` and
+  `.sl-cart-when`. `.sl-chip` with its `data-seat` and its buttons is unchanged.
+- **`SeatManager` in Chinese or Japanese.** With `locale` set to `'ja'`, `'zh'`, `'zh-CN'`, `'zh-SG'` or `'zh-Hans'` the Control
+  room was in English. It speaks that language now. Traditional Chinese stays in English.
+
+New, and off unless you use it:
+
+- **Map, 3D or list from your own buttons.** `setBuyerView()` on the template ref of `SeatingChart` shows the map (`'map'`), the venue in 3D
+  (`'venue3d'`) or the list of sections, rows and seats (`'list'`). `getBuyerView()` says which one is on, and
+  `closeSeatView()` closes the view from a seat.
+
+What changes by itself:
+
+- **The cart.** The seats of one row share a card: the block and the row once, "4 × €80", and a small chip for each seat
+  with its own ✕. The date stands once above the cards. "Held" is said once, by the clock.
+- **Repaired:** a Control room that is destroyed while its language loads draws nothing.
+
+If your app also installs `@seatlayer/js` itself, move it to 1.7.19 as well.
+
 ## Upgrading to 1.7.18
 
 It follows 1.7.17. No option or callback is removed. Check these in your own code:
