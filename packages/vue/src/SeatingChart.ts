@@ -186,6 +186,14 @@ export const SeatingChart = defineComponent({
     },
     /** How the map's seats arrive; `'viewport'` builds only those round the view of a very large hall. Read once per mount. */
     loadingReveal: { type: [String, Function] as PropType<SeatingChartOptions['loadingReveal']>, default: undefined },
+    /** With `initialBuyerView: 'chart'`: the first view by the number of seats. Read once per mount. */
+    defaultBuyerView: { type: Function as PropType<SeatingChartOptions['defaultBuyerView']>, default: undefined },
+    /** Make 3D ready while the buyer looks at the map. Read once per mount. */
+    prepare3D: { type: [Boolean, Function] as PropType<SeatingChartOptions['prepare3D']>, default: undefined },
+    /** Leave a 3D view that the device draws too slowly; `slow-3d` tells your page. Read once per mount. */
+    leaveSlow3D: { type: Boolean, default: undefined },
+    /** Paint free seats outside `selectableObjects` as unavailable. Read once per mount. */
+    unselectableAsUnavailable: { type: Boolean, default: undefined },
   },
 
   emits: {
@@ -207,6 +215,8 @@ export const SeatingChart = defineComponent({
     'hold-expired': () => true,
     /** A GA area was clicked. */
     'ga-click': (_area: GAAreaAvailability) => true,
+    /** The same press, with the quantities the buyer may choose. */
+    'ga-prompt': (_prompt: CallbackArg<'onGAPrompt'>) => true,
     /** Something failed — a network error, a rejected hold. */
     error: (_error: unknown) => true,
     /** A floor deck was tapped in the 3D view. */
@@ -241,6 +251,8 @@ export const SeatingChart = defineComponent({
     'seat-view-change': (_info: CallbackArg<'onSeatViewChange'>) => true,
     /** The buyer's view changed (2D, 3D, a seat). */
     'buyer-view-change': (_state: CallbackArg<'onBuyerViewChange'>) => true,
+    /** The device draws 3D too slowly (`leaveSlow3D`). */
+    'slow-3d': (_slow: CallbackArg<'onSlow3D'>) => true,
   },
 
   setup(props, { emit, expose }) {
@@ -274,6 +286,7 @@ export const SeatingChart = defineComponent({
       const onHoldRestored = (result: HoldResult) => emit('hold-restored', result);
       const onHoldExpired = () => emit('hold-expired');
       const onGAClick = (area: GAAreaAvailability) => emit('ga-click', area);
+      const onGAPrompt = (prompt: CallbackArg<'onGAPrompt'>) => emit('ga-prompt', prompt);
       const onError = (error: unknown) => emit('error', error);
       const onDeckTap = (floorId: string) => emit('deck-tap', floorId);
       const onHint = (message: string | null) => emit('hint', message);
@@ -340,6 +353,7 @@ export const SeatingChart = defineComponent({
           onHoldRestored,
           onHoldExpired,
           onGAClick,
+          onGAPrompt,
           onError,
           onDeckTap,
           onHint,
@@ -356,9 +370,14 @@ export const SeatingChart = defineComponent({
           onBuyerViewChange,
         },
       );
-      // Beside the shared list: `buildSeatingChartOptions` of 1.7.9 does not know them.
-      const { initialBuyerView, loadingReveal } = props;
-      const instance = new CoreSeatingChart({ ...options, initialBuyerView, loadingReveal });
+      // Beside the shared list: `buildSeatingChartOptions` does not know them.
+      const {
+        initialBuyerView, loadingReveal, defaultBuyerView, prepare3D, leaveSlow3D, unselectableAsUnavailable,
+      } = props;
+      const instance = new CoreSeatingChart({
+        ...options, initialBuyerView, loadingReveal, defaultBuyerView, prepare3D, leaveSlow3D, unselectableAsUnavailable,
+        onSlow3D: (slow) => emit('slow-3d', slow),
+      });
 
       chart.value = instance;
       void instance.render();

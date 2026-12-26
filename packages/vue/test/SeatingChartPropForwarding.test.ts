@@ -240,7 +240,7 @@ describe('SeatingChart prop forwarding', () => {
     expect(constructorCalls[0]?.touchNavigation3D).toBeUndefined();
   });
 
-  it('forwards the ten display options and emits the nine added events', async () => {
+  it('forwards the display options and emits the added events', async () => {
     const values = {
       theme: { mode: 'dark' },
       pricing: { prices: [] },
@@ -251,14 +251,20 @@ describe('SeatingChart prop forwarding', () => {
       floorLabelStyle: 'number',
       enableSeatView: true,
       max3DSeats: 1200,
-      initialBuyerView: 'venue3d' as const,
+      initialBuyerView: 'chart' as const,
+      defaultBuyerView: (seats: number) => (seats > 500 ? 'venue3d' as const : 'map' as const),
+      prepare3D: true,
+      leaveSlow3D: true,
+      unselectableAsUnavailable: true,
     };
     const listeners = {
       onConnectionChange: vi.fn(), onStatusChange: vi.fn(), onSalesClosed: vi.fn(),
       onViewChange: vi.fn(), onMapStateChange: vi.fn(), onSectionFocus: vi.fn(),
       onSeatRetap: vi.fn(), onSeatViewChange: vi.fn(), onBuyerViewChange: vi.fn(),
-      onFocusPointChange: vi.fn(),
+      onFocusPointChange: vi.fn(), onGaPrompt: vi.fn(), onSlow3d: vi.fn(),
     };
+    // Where the core's name for a callback is not the one Vue makes of the event's name.
+    const coreNames: Record<string, string> = { onGaPrompt: 'onGAPrompt', onSlow3d: 'onSlow3D' };
     mount({ event: 'summer-gala', ...values }, listeners);
     await nextTick();
 
@@ -269,7 +275,7 @@ describe('SeatingChart prop forwarding', () => {
     const options = constructorCalls[0] as Record<string, (arg?: unknown) => void>;
     for (const [name, spy] of Object.entries(listeners)) {
       const arg = { from: name };
-      options[name]!(arg);
+      options[coreNames[name] ?? name]!(arg);
       expect(spy, `${name} was not emitted`).toHaveBeenCalledTimes(1);
       if (voidEvents.has(name)) expect(spy).toHaveBeenCalledWith();
       else expect(spy).toHaveBeenCalledWith(arg);

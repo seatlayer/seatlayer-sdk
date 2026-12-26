@@ -242,7 +242,7 @@ describe('@seatlayer/angular SeatingChart — rebuild policy', () => {
     expect(constructed[0]?.touchNavigation3D).toBeUndefined();
   });
 
-  it('forwards the ten display inputs and emits the nine added outputs', async () => {
+  it('forwards the display inputs and emits the added outputs', async () => {
     const values = {
       theme: { mode: 'dark' },
       pricing: { prices: [] },
@@ -253,7 +253,11 @@ describe('@seatlayer/angular SeatingChart — rebuild policy', () => {
       floorLabelStyle: 'number',
       enableSeatView: true,
       max3DSeats: 1200,
-      initialBuyerView: 'venue3d' as const,
+      initialBuyerView: 'chart' as const,
+      defaultBuyerView: (seats: number) => (seats > 500 ? 'venue3d' as const : 'map' as const),
+      prepare3D: true,
+      leaveSlow3D: true,
+      unselectableAsUnavailable: true,
     };
     // Core callback name → the @Output it must emit through.
     const outputs: Record<string, string> = {
@@ -262,6 +266,7 @@ describe('@seatlayer/angular SeatingChart — rebuild policy', () => {
       onMapStateChange: 'mapStateChange', onSectionFocus: 'sectionFocus',
       onSeatRetap: 'seatRetap', onSeatViewChange: 'seatViewChange',
       onBuyerViewChange: 'buyerViewChange', onFocusPointChange: 'focusPointChange',
+      onGAPrompt: 'gaPrompt', onSlow3D: 'slow3D',
     };
     const spies = Object.fromEntries(Object.values(outputs).map((name) => [name, { emit: vi.fn() }]));
     const component = await makeComponent({ event: 'ev_1', ...values, ...spies });

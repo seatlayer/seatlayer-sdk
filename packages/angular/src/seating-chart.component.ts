@@ -179,6 +179,18 @@ export class SeatLayerSeatingChartComponent implements OnChanges {
   /** How the map's seats arrive; `'viewport'` builds only those round the view of a very large hall. Read once per mount. */
   @Input() loadingReveal?: SeatingChartOptions['loadingReveal'];
 
+  /** With `initialBuyerView` `'chart'`: the first view by the number of seats. Read once per mount. */
+  @Input() defaultBuyerView?: SeatingChartOptions['defaultBuyerView'];
+
+  /** Make 3D ready while the buyer looks at the map. Read once per mount. */
+  @Input() prepare3D?: SeatingChartOptions['prepare3D'];
+
+  /** Leave a 3D view that the device draws too slowly; `slow3D` tells your page. Read once per mount. */
+  @Input() leaveSlow3D?: boolean;
+
+  /** Paint free seats outside `selectableObjects` as unavailable. Read once per mount. */
+  @Input() unselectableAsUnavailable?: boolean;
+
   /** The buyer's selection changed. */
   @Output() readonly selectionChange: EventEmitter<SelectedSeat[]> = new EventEmitter<SelectedSeat[]>();
 
@@ -207,6 +219,9 @@ export class SeatLayerSeatingChartComponent implements OnChanges {
 
   /** A GA area was clicked. */
   @Output() readonly gaClick: EventEmitter<GAAreaAvailability> = new EventEmitter<GAAreaAvailability>();
+
+  /** The same press, with the quantities the buyer may choose. */
+  @Output() readonly gaPrompt: EventEmitter<CallbackArg<'onGAPrompt'>> = new EventEmitter<CallbackArg<'onGAPrompt'>>();
 
   /** Something failed — a network error, a rejected hold. */
   @Output() readonly errored: EventEmitter<unknown> = new EventEmitter<unknown>();
@@ -267,6 +282,9 @@ export class SeatLayerSeatingChartComponent implements OnChanges {
   /** The buyer's view changed (2D, 3D, a seat). */
   @Output() readonly buyerViewChange: EventEmitter<CallbackArg<'onBuyerViewChange'>> =
     new EventEmitter<CallbackArg<'onBuyerViewChange'>>();
+
+  /** The device draws 3D too slowly (`leaveSlow3D`). */
+  @Output() readonly slow3D: EventEmitter<CallbackArg<'onSlow3D'>> = new EventEmitter<CallbackArg<'onSlow3D'>>();
 
   @ViewChild('container', { static: true })
   private readonly container!: ElementRef<HTMLDivElement>;
@@ -539,6 +557,7 @@ export class SeatLayerSeatingChartComponent implements OnChanges {
           onHoldRestored: (result) => emit(this.holdRestored, result),
           onHoldExpired: () => this.zone.run(() => this.holdExpired.emit()),
           onGAClick: (area) => emit(this.gaClick, area),
+          onGAPrompt: (prompt) => emit(this.gaPrompt, prompt),
           onError: (error) => emit(this.errored, error),
           onDeckTap: (floorId) => emit(this.deckTap, floorId),
           onHint: (message) => emit(this.hint, message),
@@ -558,9 +577,14 @@ export class SeatLayerSeatingChartComponent implements OnChanges {
           onBuyerViewChange: (state) => emit(this.buyerViewChange, state),
         },
       );
-      // Beside the shared list: `buildSeatingChartOptions` of 1.7.9 does not know them.
-      const { initialBuyerView, loadingReveal } = this;
-      const instance = new CoreSeatingChart({ ...options, initialBuyerView, loadingReveal });
+      // Beside the shared list: `buildSeatingChartOptions` does not know them.
+      const {
+        initialBuyerView, loadingReveal, defaultBuyerView, prepare3D, leaveSlow3D, unselectableAsUnavailable,
+      } = this;
+      const instance = new CoreSeatingChart({
+        ...options, initialBuyerView, loadingReveal, defaultBuyerView, prepare3D, leaveSlow3D, unselectableAsUnavailable,
+        onSlow3D: (slow) => emit(this.slow3D, slow),
+      });
 
       this.chart = instance;
       void instance.render();

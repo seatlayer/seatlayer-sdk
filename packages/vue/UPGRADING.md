@@ -14,11 +14,15 @@ It follows 1.7.18. No option or callback is removed. Check these in your own cod
 - **`SeatManager` in Chinese or Japanese.** With `locale` set to `'ja'`, `'zh'`, `'zh-CN'`, `'zh-SG'` or `'zh-Hans'` the Control
   room was in English. It speaks that language now. Traditional Chinese stays in English.
 
-New, and off unless you use it:
+New, and off unless you use them:
 
 - **Map, 3D or list from your own buttons.** `setBuyerView()` on the template ref of `SeatingChart` shows the map (`'map'`), the venue in 3D
   (`'venue3d'`) or the list of sections, rows and seats (`'list'`). `getBuyerView()` says which one is on, and
   `closeSeatView()` closes the view from a seat.
+- **More options for the seating chart.** `defaultBuyerView` chooses the first view by the number of seats, with
+  `initialBuyerView` on `'chart'`. `prepare3D` makes 3D ready while the buyer looks at the map. `leaveSlow3D` leaves a 3D
+  view that the device draws too slowly, and `@slow-3d` tells your page. `unselectableAsUnavailable` shows seats outside
+  `selectableObjects` as unavailable. `@ga-prompt` says how many places of a standing area a buyer may choose.
 
 What changes by itself:
 

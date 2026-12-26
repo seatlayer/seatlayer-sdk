@@ -12,11 +12,15 @@ It follows 1.7.18. No option or callback is removed. Check these in your own cod
   "Held" word on `.sl-ticket-state` are gone. New are `.sl-cart-row`, `.sl-cart-seats`, `.sl-cart-lines` and
   `.sl-cart-when`. `.sl-chip` with its `data-seat` and its buttons is unchanged.
 
-New, and off unless you use it:
+New, and off unless you use them:
 
 - **Map, 3D or list from your own buttons.** `setBuyerView()` of the seating chart component shows the map (`'map'`), the venue in 3D
   (`'venue3d'`) or the list of sections, rows and seats (`'list'`). `getBuyerView()` says which one is on, and
   `closeSeatView()` closes the view from a seat.
+- **More options for the seating chart.** `defaultBuyerView` chooses the first view by the number of seats, with
+  `initialBuyerView` on `'chart'`. `prepare3D` makes 3D ready while the buyer looks at the map. `leaveSlow3D` leaves a 3D
+  view that the device draws too slowly, and `(slow3D)` tells your page. `unselectableAsUnavailable` shows seats outside
+  `selectableObjects` as unavailable. `(gaPrompt)` says how many places of a standing area a buyer may choose.
 
 What changes by itself:
 

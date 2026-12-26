@@ -240,6 +240,8 @@ chart mid-selection.
 | `@hold-restored` | `HoldResult` |
 | `@hold-expired` | no payload |
 | `@ga-click` | `GAAreaAvailability` |
+| `@ga-prompt` | The same press, with the quantities the buyer may choose |
+| `@slow-3d` | `{ left }`: with `leaveSlow3D`, the device draws 3D too slowly. `left` is `true` when the map is back |
 | `@error` | `unknown` |
 | `@deck-tap` | `string` (floor id) |
 | `@hint` | `string \| null`: `null` clears the hint |

@@ -523,6 +523,8 @@ throwing, so a ref used one frame early is safe.
 | `onHoldRestored` | `HoldResult` |
 | `onHoldExpired` | no payload |
 | `onGAClick` | `GAAreaAvailability` |
+| `onGAPrompt` | The same press, with the quantities the buyer may choose |
+| `onSlow3D` | `{ left }`: with `leaveSlow3D`, the device draws 3D too slowly. `left` is `true` when the map is back |
 | `onError` | `unknown` |
 | `onDeckTap` | `string` (floor id) |
 | `onHint` | `string \| null`: `null` clears the hint |

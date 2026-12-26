@@ -246,6 +246,8 @@ mid-selection because an array instance changed.
 | `(holdRestored)` | `HoldResult` |
 | `(holdExpired)` | no payload |
 | `(gaClick)` | `GAAreaAvailability` |
+| `(gaPrompt)` | The same press, with the quantities the buyer may choose |
+| `(slow3D)` | `{ left }`: with `leaveSlow3D`, the device draws 3D too slowly. `left` is `true` when the map is back |
 | `(errored)` | `unknown` |
 | `(deckTap)` | `string` (floor id) |
 | `(hint)` | `string \| null`: `null` clears the hint |
