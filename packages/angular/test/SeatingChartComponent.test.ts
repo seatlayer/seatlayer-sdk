@@ -53,7 +53,7 @@ const ANGULAR_METHOD_NAMES: Record<string, string> = {
 
 /** Handle methods declared `: void` — they forward the call and return nothing. */
 const VOID_METHODS = new Set<string>([
-  'setSeatTier', 'setCategoryFilter', 'focusSection', 'overview', 'setSelectionFocus', 'setFloor', 'setColorblindSafe', 'zoomIn', 'zoomOut', 'zoomToFit',
+  'setSeatTier', 'setCategoryFilter', 'focusSection', 'overview', 'setSelectionFocus', 'closeSeatView', 'setFloor', 'setColorblindSafe', 'zoomIn', 'zoomOut', 'zoomToFit',
   'deselectObjects', 'clearSelection', 'deselectCategories', 'setSelectableObjects',
   'setMaxSelection',
 ]);
@@ -152,6 +152,9 @@ describe('@seatlayer/angular SeatingChart — handle forwarding', () => {
 
     (component.setCategoryFilter as (a: string[] | null, b?: boolean) => void).call(component, ['vip'], true);
     expect(calls.at(-1)).toEqual({ method: 'setCategoryFilter', args: [['vip'], true] });
+
+    (component.setBuyerView as (a: string, b?: unknown) => unknown).call(component, 'venue3d', { flyToSeatId: 'seat_9' });
+    expect(calls.at(-1)).toEqual({ method: 'setBuyerView', args: ['venue3d', { flyToSeatId: 'seat_9' }] });
   });
 
   it('answers an empty value instead of throwing before the chart is built', async () => {

@@ -103,6 +103,9 @@ describe('@seatlayer/vue SeatingChart — handle forwarding', () => {
     expect(handle.setTableQuantity('T1', 4)).toBe(false);
     await expect(handle.replaceTableQuantity('T1', 4)).resolves.toBeNull();
     await expect(handle.openSeatView('seat_1')).resolves.toBeUndefined();
+    expect(handle.closeSeatView()).toBeUndefined();
+    expect(handle.getBuyerView()).toBe('map');
+    await expect(handle.setBuyerView('list')).resolves.toBeUndefined();
     await expect(handle.hold()).resolves.toBeNull();
     await expect(handle.release()).resolves.toBeUndefined();
     await expect(handle.releaseLabels([])).resolves.toBe(false);

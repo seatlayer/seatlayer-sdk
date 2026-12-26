@@ -427,6 +427,21 @@ export class SeatLayerSeatingChartComponent implements OnChanges {
     return this.handle.openSeatView(seatId);
   }
 
+  /** Close the view from a seat, or give up one that is still loading. */
+  closeSeatView(): void {
+    this.handle.closeSeatView();
+  }
+
+  /** What the buyer looks at: the map, the venue in 3D, or the list of sections, rows and seats. */
+  getBuyerView(): ReturnType<SeatingChartHandle['getBuyerView']> {
+    return this.handle.getBuyerView();
+  }
+
+  /** Show the map, the venue in 3D, or the list. `flyToSeatId` opens 3D at one seat. */
+  setBuyerView(...view: Parameters<SeatingChartHandle['setBuyerView']>): Promise<void> {
+    return this.handle.setBuyerView(...view);
+  }
+
   /** Floors of a multi-floor chart. Empty before the first render. */
   getFloors(): { id: string; name: string }[] {
     return this.handle.getFloors();

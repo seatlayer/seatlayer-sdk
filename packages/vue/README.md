@@ -259,7 +259,7 @@ Everything on the template ref, typed as `SeatingChartExposed`:
 `deselectCategories` · `setSelectableObjects` · `setMaxSelection` ·
 `getSelectionValidity` · `setTableQuantity` · `replaceTableQuantity` ·
 `getPickerState` · `setCategoryFilter` · `focusSection` · `overview` ·
-`setSelectionFocus` · `openSeatView` ·
+`setSelectionFocus` · `openSeatView` · `closeSeatView` · `getBuyerView` · `setBuyerView` ·
 `getFloors` · `setFloor` · `setColorblindSafe` · `zoomIn` · `zoomOut` ·
 `zoomToFit` · `refreshAccess`
 

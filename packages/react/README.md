@@ -507,6 +507,7 @@ Every method the runtime exposes to a wrapper, reachable through the `ref`:
 `getSelectionValidity` · `setSeatTier` · `setTableQuantity` ·
 `replaceTableQuantity` · `getPickerState` · `setCategoryFilter` ·
 `focusSection` · `overview` · `setSelectionFocus` · `openSeatView` ·
+`closeSeatView` · `getBuyerView` · `setBuyerView` ·
 `getFloors` · `setFloor` ·
 `setColorblindSafe` · `zoomIn` · `zoomOut` · `zoomToFit` · `refreshAccess`
 
