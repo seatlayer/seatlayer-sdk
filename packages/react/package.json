@@ -1,6 +1,6 @@
 {
   "name": "@seatlayer/react",
-  "version": "1.7.17",
+  "version": "1.7.18",
   "description": "SeatLayer's official React seating chart and seat map SDK: live availability, seat selection, temporary holds, and a typed TypeScript API for ticketing apps.",
   "license": "MIT",
   "author": {
@@ -90,8 +90,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@seatlayer/core": "1.7.17",
-    "@seatlayer/js": "1.7.17"
+    "@seatlayer/core": "1.7.18",
+    "@seatlayer/js": "1.7.18"
   },
   "peerDependencies": {
     "react": ">=17.0.0"
