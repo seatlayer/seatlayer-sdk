@@ -30,10 +30,13 @@ export interface SeasonPickerExposed {
   /**
    * Holds the same labels for every included performance. `priceTypes` names
    * each seat's price type by label (`{ 'A-2': 'child' }`); a label it leaves
-   * out is adult. Same contract as `@seatlayer/js` `holdSameSeat`.
+   * out is adult. `tableGuests` says how many guests come to a table sold as
+   * one, by the table's label (`{ '13': 4 }`); a table of a fixed size needs
+   * none. Same contract as `@seatlayer/js` `holdSameSeat`.
    */
   holdSameSeat(
     labels: readonly string[], operationId: string, priceTypes?: SeasonSeatPriceTypes,
+    tableGuests?: Readonly<Record<string, number>>,
   ): Promise<SeasonCheckoutHandoff>;
   /**
    * Holds the best `qty` seats free on every included performance, as a map
@@ -269,7 +272,7 @@ export const SeasonPicker = defineComponent({
       return picker.value;
     };
     const exposed: SeasonPickerExposed = {
-      holdSameSeat: (labels, operationId, priceTypes) => current().holdSameSeat(labels, operationId, priceTypes),
+      holdSameSeat: (...args) => current().holdSameSeat(...args),
       holdBestAvailable: (qty, operationId, options) => current().holdBestAvailable(qty, operationId, options),
       restoreOperation: (operationId) => current().restoreOperation(operationId),
       markBooked: () => current().markBooked(),

@@ -111,7 +111,7 @@ describe('@seatlayer/react SeasonPicker', () => {
     expect(calls.filter((call) => call.method === 'destroy')).toHaveLength(1);
   });
 
-  it('forwards priceTypes, rebuilds only when they change, and passes a type map to holdSameSeat', async () => {
+  it('forwards priceTypes, rebuilds only when they change, and passes a type map and the guests of a table to holdSameSeat', async () => {
     const { SeasonPicker } = await import('../src/SeasonPicker');
     const ref = createRef<SeasonPickerHandle>();
     const props = { ref, season: 'sea_1', buyerAccessToken: 'bss_secret' };
@@ -126,6 +126,9 @@ describe('@seatlayer/react SeasonPicker', () => {
     await ref.current!.holdSameSeat(['A-1', 'A-2'], 'sop_1', { 'A-2': 'child' });
     expect(calls.filter((call) => call.method === 'holdSameSeat').at(-1)?.args)
       .toEqual([['A-1', 'A-2'], 'sop_1', { 'A-2': 'child' }]);
+    await ref.current!.holdSameSeat(['13', 'A-2'], 'sop_2', { 'A-2': 'child' }, { 13: 4 });
+    expect(calls.filter((call) => call.method === 'holdSameSeat').at(-1)?.args)
+      .toEqual([['13', 'A-2'], 'sop_2', { 'A-2': 'child' }, { 13: 4 }]);
   });
 
   it('forwards `package`, and opens on another package when it changes', async () => {

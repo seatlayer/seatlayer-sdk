@@ -54,15 +54,15 @@ npm install @seatlayer/vue
 Every release is in the [changelog](https://docs.seatlayer.io/changelog/). What to check in your own code, for every
 version, is in the [upgrade notes](https://github.com/seatlayer/seatlayer-sdk/blob/main/packages/vue/UPGRADING.md).
 
-From 1.7.15 to 1.7.17 no option or callback is removed. Check these:
+From 1.7.17 to 1.7.18 no option or callback is removed. Check these:
 
-- **Your own ticket card.** While an offer runs, `getPickerState()` on `SeatingChart` gives ticket types and
-  standing areas at the price the buyer pays. It gave the full price before.
-- **The accessibility menu's switches.** A test or a script of yours that reads `aria-pressed` on them reads
-  `aria-checked` now.
-- **Your own styles for the seat list.** A section's name and its price share a box, `.sl-list-text`, that wraps.
+- **A plain mouse drag in 3D turns the venue.** From 1.7.14 to 1.7.17 it moved the view. A buyer still moves it with the
+  Move button, with Shift, or with the right button. With `touchNavigation3D` set to `'classic'` the
+  turning is as it was.
+- **A Season on your own checkout.** A Season can sell whole tables now. A held table is one entry in the handoff's
+  `seats`, with `quantity` for its guests: charge the package price for each guest.
 
-If your app also installs `@seatlayer/js` itself, move it to 1.7.17 as well.
+If your app also installs `@seatlayer/js` itself, move it to 1.7.18 as well.
 
 ## Quick start
 
@@ -162,7 +162,8 @@ categoryKey: 'stalls' })` holds the best two seats free on every date.
 To sell child or concession seats too, pass `:price-types="['adult', 'child']"`:
 the buyer chooses a type per seat before the hold, and the handoff's `seats`
 lists each seat's `priceTypeKey`. `season.value.holdSameSeat(labels,
-operationId, { 'A-2': 'child' })` names them yourself; a label left out is adult.
+operationId, { 'A-2': 'child' })` names them yourself; a label left out is adult. A
+whole table goes by its label, with its guests in a fourth argument: `{ '13': 4 }`.
 
 The Season picker takes the same three 3D props as the seating chart:
 `enable3D`, `enable3DCrowd` and `touchNavigation3D`. Changing one rebuilds it.
