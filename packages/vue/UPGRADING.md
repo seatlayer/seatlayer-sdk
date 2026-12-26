@@ -4,6 +4,35 @@ What to check in your own code, what is new and what changes by itself, for ever
 first. Coming from an older version, read each part above it. The [changelog](https://docs.seatlayer.io/changelog/)
 has every release of SeatLayer.
 
+## Upgrading to 1.7.18
+
+It follows 1.7.17. No option or callback is removed. Check these in your own code:
+
+- **A plain mouse drag in 3D turns the venue.** From 1.7.14 to 1.7.17 it moved the view. A buyer still moves it with the
+  Move button, with Shift, or with the right button. With `touchNavigation3D` set to `'classic'` the
+  turning is as it was.
+- **A Season on your own checkout.** A Season can sell whole tables now. A held table is one entry in the handoff's
+  `seats`, with `quantity` for its guests: charge the package price for each guest.
+
+New, and off unless you use them:
+
+- **Guests of a table.** `holdSameSeat()` on the template ref takes the guests of a whole table as its fourth argument,
+  by the table's label: `{ '13': 4 }`.
+- **Open in the list.** `initialBuyerView` set to `'list'` opens `SeatingChart` in the list of sections, rows
+  and seats.
+
+What changes by itself:
+
+- **A Season sells whole tables** that the organizer switched on: one party has the same table on every date, and the
+  buyer says on the table's card how many guests come.
+- **3D shows the seats from their front.** Choosing a ticket type or pressing a section brings the view round to them.
+- **3D is ready sooner.** A page that opens in 3D builds the hall beside the map, and keeps the grey picture of the hall
+  until it is drawn.
+- **On a phone, a pressed seat stays in view** over its card in 3D.
+- **On a private link,** a Season package is not marked "sold out" when its last seats are kept for that link's buyers.
+
+If your app also installs `@seatlayer/js` itself, move it to 1.7.18 as well.
+
 ## Upgrading to 1.7.17
 
 It follows 1.7.15; 1.7.16 was never released for this package. No option or callback is removed. Check these in your own code:

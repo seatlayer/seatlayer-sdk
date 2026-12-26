@@ -46,10 +46,13 @@ export interface SeasonPickerHandle {
   /**
    * Holds the same labels for every included performance. `priceTypes` names
    * each seat's price type by label (`{ 'A-2': 'child' }`); a label it leaves
-   * out is adult. Same contract as `@seatlayer/js` `holdSameSeat`.
+   * out is adult. `tableGuests` says how many guests come to a table sold as
+   * one, by the table's label (`{ '13': 4 }`); a table of a fixed size needs
+   * none. Same contract as `@seatlayer/js` `holdSameSeat`.
    */
   holdSameSeat(
     labels: readonly string[], operationId: string, priceTypes?: SeasonSeatPriceTypes,
+    tableGuests?: Readonly<Record<string, number>>,
   ): Promise<SeasonCheckoutHandoff>;
   /**
    * Holds the best `qty` seats free on every included performance, as a map
@@ -191,8 +194,7 @@ export const SeasonPicker = forwardRef<SeasonPickerHandle, SeasonPickerProps>(
     ]);
 
     useImperativeHandle(ref, (): SeasonPickerHandle => ({
-      holdSameSeat: (labels, operationId, priceTypes) =>
-        required(pickerRef).holdSameSeat(labels, operationId, priceTypes),
+      holdSameSeat: (...args) => required(pickerRef).holdSameSeat(...args),
       holdBestAvailable: (qty, operationId, options) =>
         required(pickerRef).holdBestAvailable(qty, operationId, options),
       restoreOperation: (operationId) => required(pickerRef).restoreOperation(operationId),

@@ -191,12 +191,14 @@ export class SeatLayerSeasonPickerComponent implements OnChanges {
   /**
    * Holds the same labels across every included occurrence. `priceTypes` names
    * each seat's price type by label (`{ 'A-2': 'child' }`); a label it leaves
-   * out is adult.
+   * out is adult. `tableGuests` says how many guests come to a table sold as
+   * one, by the table's label (`{ '13': 4 }`); a table of a fixed size needs none.
    */
   holdSameSeat(
     labels: readonly string[], operationId: string, priceTypes?: SeasonSeatPriceTypes,
+    tableGuests?: Readonly<Record<string, number>>,
   ): Promise<SeasonCheckoutHandoff> {
-    return this.current().holdSameSeat(labels, operationId, priceTypes);
+    return this.current().holdSameSeat(labels, operationId, priceTypes, tableGuests);
   }
 
   /**
