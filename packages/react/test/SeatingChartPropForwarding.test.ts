@@ -117,7 +117,7 @@ describe('SeatingChart prop forwarding', () => {
     expect(constructed[0]?.touchNavigation3D).toBeUndefined();
   });
 
-  it('forwards the ten display options and calls the nine added callbacks', async () => {
+  it('forwards the display options and calls the added callbacks', async () => {
     const { SeatingChart } = await import('../src/SeatingChart');
     const values = {
       theme: { mode: 'dark' as const },
@@ -129,13 +129,17 @@ describe('SeatingChart prop forwarding', () => {
       floorLabelStyle: 'number' as const,
       enableSeatView: true,
       max3DSeats: 1200,
-      initialBuyerView: 'venue3d' as const,
+      initialBuyerView: 'chart' as const,
+      defaultBuyerView: (seats: number) => (seats > 500 ? 'venue3d' as const : 'map' as const),
+      prepare3D: true,
+      leaveSlow3D: true,
+      unselectableAsUnavailable: true,
     };
     const callbacks = {
       onConnectionChange: vi.fn(), onStatusChange: vi.fn(), onSalesClosed: vi.fn(),
       onViewChange: vi.fn(), onMapStateChange: vi.fn(), onSectionFocus: vi.fn(),
       onSeatRetap: vi.fn(), onSeatViewChange: vi.fn(), onBuyerViewChange: vi.fn(),
-      onFocusPointChange: vi.fn(),
+      onFocusPointChange: vi.fn(), onGAPrompt: vi.fn(), onSlow3D: vi.fn(),
     };
     await act(async () => {
       root.render(createElement(SeatingChart, { event: 'ev_1', ...values, ...callbacks } as never));

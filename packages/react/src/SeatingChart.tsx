@@ -108,6 +108,7 @@ export const SeatingChart = forwardRef<SeatingChartHandle, SeatingChartProps>(
           onHoldRestored: (result) => callbacks.current.onHoldRestored?.(result),
           onHoldExpired: () => callbacks.current.onHoldExpired?.(),
           onGAClick: (area) => callbacks.current.onGAClick?.(area),
+          onGAPrompt: (prompt) => callbacks.current.onGAPrompt?.(prompt),
           onError: (err) => callbacks.current.onError?.(err),
           onDeckTap: (floorId) => callbacks.current.onDeckTap?.(floorId),
           onHint: (message) => callbacks.current.onHint?.(message),
@@ -124,9 +125,14 @@ export const SeatingChart = forwardRef<SeatingChartHandle, SeatingChartProps>(
           onBuyerViewChange: (state) => callbacks.current.onBuyerViewChange?.(state),
         },
       );
-      // Beside the shared list: `buildSeatingChartOptions` of 1.7.9 does not know them.
-      const { initialBuyerView, loadingReveal } = callbacks.current;
-      const chart = new CoreSeatingChart({ ...options, initialBuyerView, loadingReveal });
+      // Beside the shared list: `buildSeatingChartOptions` does not know them.
+      const {
+        initialBuyerView, loadingReveal, defaultBuyerView, prepare3D, leaveSlow3D, unselectableAsUnavailable,
+      } = callbacks.current;
+      const chart = new CoreSeatingChart({
+        ...options, initialBuyerView, loadingReveal, defaultBuyerView, prepare3D, leaveSlow3D, unselectableAsUnavailable,
+        onSlow3D: (slow) => callbacks.current.onSlow3D?.(slow),
+      });
       chartRef.current = chart;
       void chart.render();
 

@@ -62,18 +62,15 @@ npm install @seatlayer/react
 Every release is in the [changelog](https://docs.seatlayer.io/changelog/). What to check in your own code, for every
 version, is in the [upgrade notes](https://github.com/seatlayer/seatlayer-sdk/blob/main/packages/react/UPGRADING.md).
 
-From 1.7.17 to 1.7.18 no option or callback is removed. Check these:
+From 1.7.18 to 1.7.19 no option or callback is removed. Check these:
 
-- **A plain mouse drag in 3D turns the venue.** From 1.7.14 to 1.7.17 it moved the view. A buyer still moves it with the
-  Move button, with Shift, or with the right button. With `touchNavigation3D` set to `'classic'` the
-  turning is as it was.
-- **Your own styles for a table's window.** A table sold as one has the seat card in `SeatPicker` now. The window that
-  asked for the guests is gone, and with it `.sl-table-scrim`, `.sl-table-dialog` and the classes inside them. A test
-  of yours that presses `.sl-table-confirm` finds the button as `.sl-confirm-add`.
-- **A Season on your own checkout.** A Season can sell whole tables now. A held table is one entry in the handoff's
-  `seats`, with `quantity` for its guests: charge the package price for each guest.
+- **Your own styles or tests for the cart of `SeatPicker` and `SeasonPicker`.** `.sl-chip-when`, `.sl-chip-dates`, `.sl-chip-date` and the
+  "Held" word on `.sl-ticket-state` are gone. New are `.sl-cart-row`, `.sl-cart-seats`, `.sl-cart-lines` and
+  `.sl-cart-when`. `.sl-chip` with its `data-seat` and its buttons is unchanged.
+- **`SeatManager` in Chinese or Japanese.** With `locale` set to `'ja'`, `'zh'`, `'zh-CN'`, `'zh-SG'` or `'zh-Hans'` the Control
+  room was in English. It speaks that language now. Traditional Chinese stays in English.
 
-If your app also installs `@seatlayer/js` itself, move it to 1.7.18 as well.
+If your app also installs `@seatlayer/js` itself, move it to 1.7.19 as well.
 
 ## Quick start
 
@@ -507,6 +504,7 @@ Every method the runtime exposes to a wrapper, reachable through the `ref`:
 `getSelectionValidity` · `setSeatTier` · `setTableQuantity` ·
 `replaceTableQuantity` · `getPickerState` · `setCategoryFilter` ·
 `focusSection` · `overview` · `setSelectionFocus` · `openSeatView` ·
+`closeSeatView` · `getBuyerView` · `setBuyerView` ·
 `getFloors` · `setFloor` ·
 `setColorblindSafe` · `zoomIn` · `zoomOut` · `zoomToFit` · `refreshAccess`
 
@@ -525,6 +523,8 @@ throwing, so a ref used one frame early is safe.
 | `onHoldRestored` | `HoldResult` |
 | `onHoldExpired` | no payload |
 | `onGAClick` | `GAAreaAvailability` |
+| `onGAPrompt` | The same press, with the quantities the buyer may choose |
+| `onSlow3D` | `{ left }`: with `leaveSlow3D`, the device draws 3D too slowly. `left` is `true` when the map is back |
 | `onError` | `unknown` |
 | `onDeckTap` | `string` (floor id) |
 | `onHint` | `string \| null`: `null` clears the hint |

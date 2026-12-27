@@ -4,6 +4,40 @@ What to check in your own code, what is new and what changes by itself, for ever
 first. Coming from an older version, read each part above it. The [changelog](https://docs.seatlayer.io/changelog/)
 has every release of SeatLayer.
 
+## Upgrading to 1.7.19
+
+It follows 1.7.18. No option or callback is removed. Check these in your own code:
+
+- **Your own styles or tests for the cart of the Season picker.** `.sl-chip-when`, `.sl-chip-dates`, `.sl-chip-date` and the
+  "Held" word on `.sl-ticket-state` are gone. New are `.sl-cart-row`, `.sl-cart-seats`, `.sl-cart-lines` and
+  `.sl-cart-when`. `.sl-chip` with its `data-seat` and its buttons is unchanged.
+- **Tests that look for "Free" as the word for a seat.** In English it is "Available" now, for example "Available on 4 of
+  6 dates". "Free" is said only of a price. Your own `messages` win as before.
+
+New, and off unless you use them:
+
+- **Map, 3D or list from your own buttons.** `setBuyerView()` of the seating chart component shows the map (`'map'`), the venue in 3D
+  (`'venue3d'`) or the list of sections, rows and seats (`'list'`). `getBuyerView()` says which one is on, and
+  `closeSeatView()` closes the view from a seat.
+- **More options for the seating chart.** `defaultBuyerView` chooses the first view by the number of seats, with
+  `initialBuyerView` on `'chart'`. `prepare3D` makes 3D ready while the buyer looks at the map. `leaveSlow3D` leaves a 3D
+  view that the device draws too slowly, and `(slow3D)` tells your page. `unselectableAsUnavailable` shows seats outside
+  `selectableObjects` as unavailable. `(gaPrompt)` says how many places of a standing area a buyer may choose.
+- **Why sales are closed.** `getPickerState().event` of the seating chart has `salesState` (`'setup'`, `'testable'`, `'live'`, `'paused'`,
+  `'ended'` or `null`) and `venueSelling`, for a box office that sells on.
+
+What changes by itself:
+
+- **The cart.** The seats of one row share a card: the block and the row once, "4 × €80", and a small chip for each seat
+  with its own ✕. The date stands once above the cards. "Held" is said once, by the clock.
+- **The map and 3D.** On a phone, a seat that is given back shows its number again at once. In 3D, a block sold at several
+  prices shows each of its colours from far away. A stand or a standing area never for sale no longer says "Sold out".
+  The seat card in 3D stays where it opened when the buyer presses a ticket type in it.
+- **Single dates of a Season.** With seats in the cart, a press on another date asks first: "Replace your current choices?". It
+  emptied the cart without a word.
+
+If your app also installs `@seatlayer/js` itself, move it to 1.7.19 as well.
+
 ## Upgrading to 1.7.18
 
 It follows 1.7.17. No option or callback is removed. Check these in your own code:
