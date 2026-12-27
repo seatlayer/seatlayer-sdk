@@ -155,6 +155,17 @@ describe('@seatlayer/angular SeasonPicker', () => {
     }
   });
 
+  it('forwards enableList, and rebuilds when it changes', async () => {
+    const value = await makeComponent();
+    value.enableList = false;
+    value.ngOnChanges({ season: { currentValue: 'sea_1' } });
+    expect(state.constructed[0]).toMatchObject({ enableList: false });
+    value.enableList = true;
+    value.ngOnChanges({ enableList: { currentValue: true } });
+    expect(state.constructed).toHaveLength(2);
+    expect(state.constructed[1]).toMatchObject({ enableList: true });
+  });
+
   it('forwards the first view, and never rebuilds on it', async () => {
     const value = await makeComponent();
     value.initialBuyerView = 'venue3d';

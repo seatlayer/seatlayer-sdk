@@ -167,6 +167,8 @@ whole table goes by its label, with its guests in a fourth argument: `{ '13': 4 
 
 The Season picker takes the same three 3D props as the seating chart:
 `enable3D`, `enable3DCrowd` and `touchNavigation3D`. Changing one rebuilds it.
+`:enable-list="false"` takes the list of sections, rows and seats out of it; the buyer then
+has the map and 3D.
 `discountCode` is a code to apply at checkout, such as the `?code=` of your page's
 address; it is read when the picker opens.
 `initialBuyerView` (`'map'` or `'venue3d'`) sets the view the buyer sees first;

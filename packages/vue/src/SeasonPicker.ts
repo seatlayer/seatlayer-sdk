@@ -158,6 +158,8 @@ export const SeasonPicker = defineComponent({
       type: String as PropType<'map' | 'classic'>,
       default: undefined,
     },
+    /** Offer the list of sections, rows and seats beside the map and 3D (default true). Changing it rebuilds. */
+    enableList: { type: Boolean, default: undefined },
     fetch: { type: Function as PropType<typeof fetch>, default: undefined },
     /**
      * The price types the picker sells, e.g. `['adult', 'child']`. With a type
@@ -220,6 +222,7 @@ export const SeasonPicker = defineComponent({
         loadingReveal: props.loadingReveal,
         enable3DCrowd: props.enable3DCrowd,
         touchNavigation3D: props.touchNavigation3D,
+        enableList: props.enableList,
         fetch: props.fetch,
         priceTypes: props.priceTypes,
         onHold: (handoff) => emit('hold', handoff),
@@ -259,6 +262,7 @@ export const SeasonPicker = defineComponent({
         props.enable3D,
         props.enable3DCrowd,
         props.touchNavigation3D,
+        props.enableList,
         props.fetch,
         priceTypesKey.value,
       ],
