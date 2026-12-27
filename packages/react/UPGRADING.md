@@ -13,6 +13,8 @@ It follows 1.7.18. No option or callback is removed. Check these in your own cod
   `.sl-cart-when`. `.sl-chip` with its `data-seat` and its buttons is unchanged.
 - **`SeatManager` in Chinese or Japanese.** With `locale` set to `'ja'`, `'zh'`, `'zh-CN'`, `'zh-SG'` or `'zh-Hans'` the Control
   room was in English. It speaks that language now. Traditional Chinese stays in English.
+- **Tests that look for "Free" as the word for a seat.** In English it is "Available" now, for example "Available on 4 of
+  6 dates". "Free" is said only of a price. Your own `messages` win as before.
 
 New, and off unless you use them:
 
@@ -23,11 +25,19 @@ New, and off unless you use them:
   `initialBuyerView` on `'chart'`. `prepare3D` makes 3D ready while the buyer looks at the map. `leaveSlow3D` leaves a 3D
   view that the device draws too slowly, and `onSlow3D` tells your page. `unselectableAsUnavailable` shows seats outside
   `selectableObjects` as unavailable. `onGAPrompt` says how many places of a standing area a buyer may choose. Up to 1.7.18 the component took `prepare3D` and `onGAPrompt` and did not pass them on.
+- **Why sales are closed.** `getPickerState().event` of the seating chart has `salesState` (`'setup'`, `'testable'`, `'live'`, `'paused'`,
+  `'ended'` or `null`) and `venueSelling`, for a box office that sells on.
 
 What changes by itself:
 
 - **The cart.** The seats of one row share a card: the block and the row once, "4 × €80", and a small chip for each seat
   with its own ✕. The date stands once above the cards. "Held" is said once, by the clock.
+- **The map and 3D.** On a phone, a seat that is given back shows its number again at once. In 3D, a block sold at several
+  prices shows each of its colours from far away. A stand or a standing area never for sale no longer says "Sold out".
+  The seat card in 3D stays where it opened when the buyer presses a ticket type in it.
+- **Single dates of a Season.** With seats in the cart, a press on another date asks first: "Replace your current choices?". It
+  emptied the cart without a word.
+- **The Control room's help and error lines** no longer name SeatLayer, in every language: "We could not reach the server".
 - **Repaired:** a Control room that is destroyed while its language loads draws nothing. In React's development mode two rooms stood on the page, in every language but English.
 
 If your app also installs `@seatlayer/js` itself, move it to 1.7.19 as well.
