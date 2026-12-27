@@ -62,15 +62,9 @@ npm install @seatlayer/react
 Every release is in the [changelog](https://docs.seatlayer.io/changelog/). What to check in your own code, for every
 version, is in the [upgrade notes](https://github.com/seatlayer/seatlayer-sdk/blob/main/packages/react/UPGRADING.md).
 
-From 1.7.18 to 1.7.19 no option or callback is removed. Check these:
+From 1.7.19 to 1.8.0 no option or callback is removed, and there is nothing to change in your code.
 
-- **Your own styles or tests for the cart of `SeatPicker` and `SeasonPicker`.** `.sl-chip-when`, `.sl-chip-dates`, `.sl-chip-date` and the
-  "Held" word on `.sl-ticket-state` are gone. New are `.sl-cart-row`, `.sl-cart-seats`, `.sl-cart-lines` and
-  `.sl-cart-when`. `.sl-chip` with its `data-seat` and its buttons is unchanged.
-- **`SeatManager` in Chinese or Japanese.** With `locale` set to `'ja'`, `'zh'`, `'zh-CN'`, `'zh-SG'` or `'zh-Hans'` the Control
-  room was in English. It speaks that language now. Traditional Chinese stays in English.
-
-If your app also installs `@seatlayer/js` itself, move it to 1.7.19 as well.
+If your app also installs `@seatlayer/js` itself, move it to 1.8.0 as well.
 
 ## Quick start
 
@@ -135,6 +129,8 @@ table goes by its label, with its guests in a fourth argument: `{ '13': 4 }`.
 
 The Season picker takes the same three 3D props as the seating chart:
 `enable3D`, `enable3DCrowd` and `touchNavigation3D`. Changing one rebuilds it.
+`enableList={false}` takes the list of sections, rows and seats out of `SeatPicker` and
+`SeasonPicker`; the buyer then has the map and 3D.
 `discountCode` is a code to apply at checkout, such as the `?code=` of your page's
 address; it is read when the picker opens.
 `initialBuyerView` (`'map'` or `'venue3d'`) sets the view the buyer sees first;

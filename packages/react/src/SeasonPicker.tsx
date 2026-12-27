@@ -104,7 +104,7 @@ export interface SeasonPickerProps extends Omit<SeasonPickerOptions, 'container'
    * Do not turn this on if you rebuild the picker (changing props the wrapper
    * rebuilds on: season, apiBase, publicKey, checkout, returnUrl,
    * buyerAccessToken, initialOperationId, recoveryTimeoutMs, fetch,
-   * maxSelection, numberOfPlacesToSelect, locale, initialView, the 3D props,
+   * maxSelection, numberOfPlacesToSelect, locale, initialView, the 3D props, enableList,
    * theme, priceTypes, package, openOn, date, ticketsByEmail, singleDates) or hand the hold
    * to your own checkout without onContinue.
    */
@@ -137,6 +137,7 @@ export const SeasonPicker = forwardRef<SeasonPickerHandle, SeasonPickerProps>(
       enable3D,
       enable3DCrowd,
       touchNavigation3D,
+      enableList,
       theme,
       priceTypes,
       // `package` is a reserved word as a variable name, not as a property.
@@ -189,7 +190,7 @@ export const SeasonPicker = forwardRef<SeasonPickerHandle, SeasonPickerProps>(
     }, [
       season, apiBase, publicKey, checkout, returnUrl,
       buyerAccessToken, initialOperationId, recoveryTimeoutMs, fetch,
-      maxSelection, numberOfPlacesToSelect, locale, initialView, enable3D, enable3DCrowd, touchNavigation3D, themeKey,
+      maxSelection, numberOfPlacesToSelect, locale, initialView, enable3D, enable3DCrowd, touchNavigation3D, enableList, themeKey,
       priceTypesKey, packageKey, openOn, date, ticketsByEmail, singleDates,
     ]);
 

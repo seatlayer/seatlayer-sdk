@@ -129,6 +129,9 @@ export class SeatLayerSeasonPickerComponent implements OnChanges {
   /** How fingers move the 3D view: `'map'` (default) or `'classic'`. Changing it rebuilds. */
   @Input() touchNavigation3D?: 'map' | 'classic';
 
+  /** Offer the list of sections, rows and seats beside the map and 3D (default true). Changing it rebuilds. */
+  @Input() enableList?: boolean;
+
   /** Test or host fetch implementation. */
   @Input() fetch?: typeof fetch;
 
@@ -173,7 +176,7 @@ export class SeatLayerSeasonPickerComponent implements OnChanges {
     'buyerAccessTokenProvider', 'buyerAccessToken',
     'initialOperationId', 'package', 'openOn', 'date', 'ticketsByEmail', 'singleDates', 'followOpening',
     'recoveryTimeoutMs', 'fetch', 'priceTypes',
-    'enable3D', 'enable3DCrowd', 'touchNavigation3D',
+    'enable3D', 'enable3DCrowd', 'touchNavigation3D', 'enableList',
   ]);
   private readonly zone = inject(NgZone);
   private picker: CoreSeasonPicker | null = null;
@@ -299,6 +302,7 @@ export class SeatLayerSeasonPickerComponent implements OnChanges {
         loadingReveal: this.loadingReveal,
         enable3DCrowd: this.enable3DCrowd,
         touchNavigation3D: this.touchNavigation3D,
+        enableList: this.enableList,
         fetch: this.fetch,
         priceTypes: this.priceTypes,
         onHold: (value) => this.zone.run(() => this.hold.emit(value)),

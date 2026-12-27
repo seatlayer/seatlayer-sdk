@@ -169,6 +169,15 @@ describe('@seatlayer/react SeasonPicker', () => {
     }
   });
 
+  it('forwards enableList, and rebuilds when it changes', async () => {
+    const { SeasonPicker } = await import('../src/SeasonPicker');
+    await act(async () => root.render(createElement(SeasonPicker, { season: 'sea_1', enableList: false })));
+    expect(constructed[0]).toMatchObject({ enableList: false });
+    await act(async () => root.render(createElement(SeasonPicker, { season: 'sea_1' })));
+    expect(constructed).toHaveLength(2);
+    expect(constructed[1]?.enableList).toBeUndefined();
+  });
+
   it('forwards the first view, and never rebuilds on it', async () => {
     const { SeasonPicker } = await import('../src/SeasonPicker');
     await act(async () => root.render(createElement(SeasonPicker, { season: 'sea_1', initialBuyerView: 'venue3d' })));

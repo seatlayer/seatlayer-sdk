@@ -169,6 +169,18 @@ describe('@seatlayer/vue SeasonPicker', () => {
     expect(constructed[3]).toMatchObject({ touchNavigation3D: 'map' });
   });
 
+  it('forwards enableList, and rebuilds when it changes', async () => {
+    const enableList = ref<boolean | undefined>(false);
+    app = createApp(defineComponent({ setup: () => () => h(SeasonPicker, { season: 'sea_1', enableList: enableList.value }) }));
+    app.mount(host);
+    await nextTick();
+    expect(constructed[0]).toMatchObject({ enableList: false });
+    enableList.value = undefined;
+    await nextTick();
+    expect(constructed).toHaveLength(2);
+    expect(constructed[1]?.enableList).toBeUndefined();
+  });
+
   it('forwards the first view, and never rebuilds on it', async () => {
     const view = ref<'map' | 'venue3d'>('venue3d');
     app = createApp(defineComponent({ setup: () => () => h(SeasonPicker, { season: 'sea_1', initialBuyerView: view.value }) }));
