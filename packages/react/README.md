@@ -62,15 +62,9 @@ npm install @seatlayer/react
 Every release is in the [changelog](https://docs.seatlayer.io/changelog/). What to check in your own code, for every
 version, is in the [upgrade notes](https://github.com/seatlayer/seatlayer-sdk/blob/main/packages/react/UPGRADING.md).
 
-From 1.7.18 to 1.7.19 no option or callback is removed. Check these:
+From 1.7.19 to 1.8.0 no option or callback is removed, and there is nothing to change in your code.
 
-- **Your own styles or tests for the cart of `SeatPicker` and `SeasonPicker`.** `.sl-chip-when`, `.sl-chip-dates`, `.sl-chip-date` and the
-  "Held" word on `.sl-ticket-state` are gone. New are `.sl-cart-row`, `.sl-cart-seats`, `.sl-cart-lines` and
-  `.sl-cart-when`. `.sl-chip` with its `data-seat` and its buttons is unchanged.
-- **`SeatManager` in Chinese or Japanese.** With `locale` set to `'ja'`, `'zh'`, `'zh-CN'`, `'zh-SG'` or `'zh-Hans'` the Control
-  room was in English. It speaks that language now. Traditional Chinese stays in English.
-
-If your app also installs `@seatlayer/js` itself, move it to 1.7.19 as well.
+If your app also installs `@seatlayer/js` itself, move it to 1.8.0 as well.
 
 ## Quick start
 

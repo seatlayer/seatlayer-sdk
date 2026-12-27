@@ -4,6 +4,23 @@ What to check in your own code, what is new and what changes by itself, for ever
 first. Coming from an older version, read each part above it. The [changelog](https://docs.seatlayer.io/changelog/)
 has every release of SeatLayer.
 
+## Upgrading to 1.8.0
+
+It follows 1.7.19. No option or callback is removed, and there is nothing to change in your code.
+
+New, and off unless you use it:
+
+- **Without the list.** `:enable-list="false"` takes the list of sections, rows and seats out of `SeasonPicker`. The buyer then has the map
+  and 3D. With a screen reader the list is the easier way, so leave it on unless your page has a list of its own.
+
+What changes by itself:
+
+- **3D.** A level or a zone chosen in "Levels & zones" stays until the buyer ends it, with "Show whole venue" for example. A
+  press on a stand keeps the whole hall in the picture, in full colour.
+- **Your own zoom buttons beside the seating chart.** `map-state-change` also fires when the map leaves the
+  whole-venue fit or comes back to it, so a "−" button is right in a small hall too.
+- **On a phone.** The seats of a row in the list stand in even lines, and in 3D the names of the levels are whole.
+
 ## Upgrading to 1.7.19
 
 It follows 1.7.18. No option or callback is removed. Check these in your own code:
