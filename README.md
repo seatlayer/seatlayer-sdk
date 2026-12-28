@@ -225,7 +225,7 @@ without it. [Contact us](https://seatlayer.io/contact/)
 
 ## Scale evidence
 
-Benchmarked on public 100,000-, 150,000- and 200,000-seat venue fixtures on 15 September 2026: 200,000 seats chart-ready in 1.95 s, desktop, local production build. In a full-scale benchmark of SeatLayer Enterprise's virtual waiting room on 15 December 2026, 100,000 buyers arrived for one 36,000-seat event within 11 minutes, with zero server errors. Method, fixtures and run files: https://github.com/seatlayer/seatlayer-performance. Live 200,000-seat stadium demo: https://app.seatlayer.io/demo/play/century-stadium-200k.
+Benchmarked on public 100,000-, 150,000- and 200,000-seat venue fixtures on 28 December 2026: 200,000 seats chart-ready in 0.53 s, desktop, SDK 1.8.0. In a full-scale benchmark of SeatLayer Enterprise's virtual waiting room on 15 December 2026, 100,000 buyers arrived for one 36,000-seat event within 11 minutes, with zero server errors. Method, fixtures and run files: https://github.com/seatlayer/seatlayer-performance. Live 200,000-seat stadium demo: https://app.seatlayer.io/demo/play/century-stadium-200k.
 
 ## Versions and support
 

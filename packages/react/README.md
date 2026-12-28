@@ -537,7 +537,7 @@ throwing, so a ref used one frame early is safe.
 `@seatlayer/react` gives you a complete seat picker (`SeatPicker`) or the map
 alone (`SeatingChart`), with live availability, seat holds, best available,
 season tickets and, on every plan, a 3D view from each seat for venues up to
-60,000 seats. A 200,000-seat stadium chart is ready in 1.95 s on desktop, and
+60,000 seats. A 200,000-seat stadium chart is ready in 0.53 s on desktop, and
 the same charts run in Vue, Angular, iOS, Android, Flutter and React Native.
 You pay only for sold seats, and your own server and payment provider keep the
 order and the money.
