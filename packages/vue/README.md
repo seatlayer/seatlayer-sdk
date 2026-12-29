@@ -54,9 +54,10 @@ npm install @seatlayer/vue
 Every release is in the [changelog](https://docs.seatlayer.io/changelog/). What to check in your own code, for every
 version, is in the [upgrade notes](https://github.com/seatlayer/seatlayer-sdk/blob/main/packages/vue/UPGRADING.md).
 
-From 1.7.19 to 1.8.0 no option or callback is removed, and there is nothing to change in your code.
+From 1.8.0 to 1.9.0 no option or callback is removed. The upgrade notes name the few things to check in your own styles and
+tests.
 
-If your app also installs `@seatlayer/js` itself, move it to 1.8.0 as well.
+If your app also installs `@seatlayer/js` itself, move it to 1.9.0 as well.
 
 ## Quick start
 
