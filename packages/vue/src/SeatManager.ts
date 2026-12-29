@@ -158,6 +158,8 @@ const seatManagerProps = {
   isObjectSelectable: { type: Function as PropType<Opt<'isObjectSelectable'>>, default: undefined },
   /** False when your own header shows the numbers. Read once. */
   kpis: { type: Boolean, default: undefined },
+  /** False for the map only, without the hall in 3D and the view from a seat. Read once. */
+  enable3D: { type: Boolean, default: undefined },
   /** The event's clock for every time the room shows. Read once. */
   timeZone: { type: String, default: undefined },
   /** Shown in "Ask an admin of …". Read once. */
@@ -349,6 +351,7 @@ export const SeatManager = defineComponent({
         tools: props.tools,
         chrome: props.chrome,
         kpis: props.kpis,
+        enable3D: props.enable3D,
         timeZone: props.timeZone,
         organizationName: props.organizationName,
         sale: props.sale,

@@ -236,7 +236,7 @@ describe('Angular SeatManager inputs', () => {
     const arrivedFrom = { from: 'Performance', where: 'Stalls' };
     mount({
       eventKey: 'ev_1', token: 'mse',
-      kpis: false, timeZone: 'Europe/London', colourBy: 'channel',
+      kpis: false, enable3D: false, timeZone: 'Europe/London', colourBy: 'channel',
       // `[focusSection]` in a template; the class field is `focusSectionOnOpen`.
       focusSectionOnOpen: 'stalls', focusSeat: 'A-1', focusCategory: 'vip', arrivedFrom,
     }, (component) => {
@@ -248,7 +248,7 @@ describe('Angular SeatManager inputs', () => {
     });
     const options = instances[0]!.options;
     expect(options).toMatchObject({
-      kpis: false, timeZone: 'Europe/London', colourBy: 'channel',
+      kpis: false, enable3D: false, timeZone: 'Europe/London', colourBy: 'channel',
       focusSection: 'stalls', focusSeat: 'A-1', focusCategory: 'vip', arrivedFrom,
     });
 

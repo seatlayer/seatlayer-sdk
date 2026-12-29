@@ -150,6 +150,8 @@ export class SeatLayerSeatManagerComponent implements OnChanges {
   @Input() isObjectSelectable?: Opt<'isObjectSelectable'>;
   /** False when your own header shows the numbers. Read once. */
   @Input() kpis?: boolean;
+  /** False for the map only, without the hall in 3D and the view from a seat. Read once. */
+  @Input() enable3D?: boolean;
   /** The event's clock for every time the room shows. Read once. */
   @Input() timeZone?: string;
   /** Shown in "Ask an admin of …". Read once. */
@@ -411,6 +413,7 @@ export class SeatLayerSeatManagerComponent implements OnChanges {
         tools: this.tools,
         chrome: this.chrome,
         kpis: this.kpis,
+        enable3D: this.enable3D,
         timeZone: this.timeZone,
         organizationName: this.organizationName,
         sale: this.sale,
