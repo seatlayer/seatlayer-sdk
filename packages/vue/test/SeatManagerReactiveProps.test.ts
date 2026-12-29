@@ -216,14 +216,14 @@ describe('Vue SeatManager reactive props', () => {
     const arrivedFrom = { from: 'Performance', where: 'Stalls' };
     const view = await mount({
       eventKey: 'ev_1', token: 'mse',
-      kpis: false, timeZone: 'Europe/London', colourBy: 'channel',
+      kpis: false, enable3D: false, timeZone: 'Europe/London', colourBy: 'channel',
       focusSection: 'stalls', focusSeat: 'A-1', focusCategory: 'vip', arrivedFrom,
       // Vue's listener spelling: `@room-state-change` / `@open-order` / `@open-trend`.
       onRoomStateChange, onOpenOrder, onOpenTrend, onOpenDesigner, onOpenPrices,
     });
     const options = view.instance().options;
     expect(options).toMatchObject({
-      kpis: false, timeZone: 'Europe/London', colourBy: 'channel',
+      kpis: false, enable3D: false, timeZone: 'Europe/London', colourBy: 'channel',
       focusSection: 'stalls', focusSeat: 'A-1', focusCategory: 'vip', arrivedFrom,
     });
 

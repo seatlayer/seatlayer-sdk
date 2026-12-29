@@ -223,14 +223,14 @@ describe('SeatManager reactive props', () => {
     await act(async () => {
       root.render(createElement(SeatManager, {
         eventKey: 'ev_1', token: 'mse',
-        kpis: false, timeZone: 'Europe/London', colourBy: 'channel',
+        kpis: false, enable3D: false, timeZone: 'Europe/London', colourBy: 'channel',
         focusSection: 'stalls', focusSeat: 'A-1', focusCategory: 'vip', arrivedFrom,
         onRoomStateChange, onOpenOrder, onOpenTrend, onOpenDesigner, onOpenPrices,
       } as never));
     });
     const options = instances[0]!.options;
     expect(options).toMatchObject({
-      kpis: false, timeZone: 'Europe/London', colourBy: 'channel',
+      kpis: false, enable3D: false, timeZone: 'Europe/London', colourBy: 'channel',
       focusSection: 'stalls', focusSeat: 'A-1', focusCategory: 'vip', arrivedFrom,
     });
 

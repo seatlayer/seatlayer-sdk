@@ -4,6 +4,29 @@ What to check in your own code, what is new and what changes by itself, for ever
 first. Coming from an older version, read each part above it. The [changelog](https://docs.seatlayer.io/changelog/)
 has every release of SeatLayer.
 
+## Upgrading to 1.10.0
+
+It follows 1.9.0. No option or callback is removed. Check these in your own code:
+
+- **Your own total of an order.** When your event sells extras, `totalMinor` of an order includes `extrasMinor`. If your code
+  adds the total up from its parts, add this one.
+- **Your own copy of our files.** If you serve them from your own server, copy the whole version folder. It has one new file,
+  `seatlayer-checkout-extras.mjs`.
+
+New, and off unless you use it:
+
+- **The map only.** `:enable3-d="false"` on `SeatManager` takes the hall in 3D and the view from a seat out of the Control room.
+
+What changes by itself:
+
+- **The Control room shows the hall in 3D.** 2D and 3D are on the map while you watch the sale, with the colours of the map,
+  live. Every seat's card has "View from this seat". The 3D code loads when somebody opens it.
+- **Extras in the checkout.** If you sell parking, a drink or a T-shirt with the event, they stand under the tickets on
+  SeatLayer's payment card, for `SeasonPicker` with `checkout="hosted"`. With your own checkout nothing changes.
+- **A date that changes while it is in the cart.** When a Season's date moves, the payment card names it with its new time,
+  and the buyer agrees before paying. When it is cancelled, nothing is charged and the seats go back.
+- **Three more seat shapes.** A recliner for two, a lounger and a daybed, on the map and in 3D.
+
 ## Upgrading to 1.9.0
 
 It follows 1.8.0. No option or callback is removed. Check these in your own code:

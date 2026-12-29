@@ -178,6 +178,8 @@ export const SeatManager = forwardRef<SeatManagerHandle, SeatManagerProps>(
         chrome,
         // false when the host shows the numbers in its own header. Read once at mount.
         kpis,
+        // false for the map only, without the hall in 3D. Read once at mount.
+        enable3D: callbacks.current.enable3D,
         // The event's clock for every time the room shows. Read once at mount.
         timeZone,
         locale,
