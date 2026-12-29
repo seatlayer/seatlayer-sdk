@@ -201,6 +201,7 @@ export const SeatManager = forwardRef<SeatManagerHandle, SeatManagerProps>(
         arrivedFrom: callbacks.current.arrivedFrom,
         onOpenTrend: callbacks.current.onOpenTrend ? (focus) => callbacks.current.onOpenTrend?.(focus) : undefined,
         onOpenDesigner: callbacks.current.onOpenDesigner ? () => callbacks.current.onOpenDesigner?.() : undefined,
+        onOpenPrices: callbacks.current.onOpenPrices ? () => callbacks.current.onOpenPrices?.() : undefined,
         onReady: () => callbacks.current.onReady?.(),
         onTallies: (t: SeatManagerTallies) => callbacks.current.onTallies?.(t),
         onActivity: (activity: SeatManagerActivity) => callbacks.current.onActivity?.(activity),

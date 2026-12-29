@@ -180,6 +180,10 @@ export const SeatPicker = forwardRef<SeatPickerHandle, SeatPickerProps>(
         buyerAccessTokenProvider: options.buyerAccessTokenProvider
           ? (context) => callbacks.current.buyerAccessTokenProvider!(context)
           : undefined,
+        // Asked at the payment, long after construction: whoever is signed in by then.
+        ...(options.customerPass ? { customerPass: async () => callbacks.current.customerPass?.() } : {}),
+        ...(options.onMemberLogin ? { onMemberLogin: () => callbacks.current.onMemberLogin?.() } : {}),
+        ...(options.adSignals ? { adSignals: () => callbacks.current.adSignals?.() } : {}),
         onAccessExpired: (state) => callbacks.current.onAccessExpired?.(state),
         onAccessUnavailable: (state) => callbacks.current.onAccessUnavailable?.(state),
         onSelectedObjectUnavailable: (state) =>

@@ -4,6 +4,37 @@ What to check in your own code, what is new and what changes by itself, for ever
 first. Coming from an older version, read each part above it. The [changelog](https://docs.seatlayer.io/changelog/)
 has every release of SeatLayer.
 
+## Upgrading to 1.9.0
+
+It follows 1.8.0. No option or callback is removed. Check these in your own code:
+
+- **The buttons of `SeatPicker`.** They take the organization's Brand colour, when it has saved one and neither your page
+  (`theme`) nor the floor plan gives a colour.
+- **Your own styles or tests for the first screen of `SeasonPicker`.** It is new. `.sl-first`, `.sl-pk-closed`, `.sl-dates-box`,
+  `.sl-dates-from` and the classes that begin with `sl-first-` or `sl-step-` are gone. The new ones begin with `sl-st`.
+- **Tests that read the Control room's words.** Each status has one word everywhere, and a section says "21% sold", "All in
+  carts", "Sold out" or "Not for sale".
+
+New, and off unless you use them:
+
+- **Members buy on your page as members.** `customerPass` on `SeatPicker` and `SeasonPicker`, with `checkout="hosted"`, returns
+  a pass that your server asked for with `POST /v1/customer-passes`. The order carries your member ID, and the payment
+  card has the name and email filled in. Without a pass the sale goes on as a guest's.
+- **An event for members only.** It can be sold on your page now. Anybody may look around and pick seats. The main button
+  of `SeatPicker` says "Book now" until a member is signed in, and its card calls `onMemberLogin`, or leads to the login
+  page saved in SeatLayer. The seats stay picked.
+- **A paid order in your ads.** `adSignals` on both pickers returns the browser's ad ids with your visitor's choice, as a payment starts.
+  SeatLayer's server then tells Meta and TikTok about a paid order of a live event.
+- **Change prices.** With `onOpenPrices`, "Ticket types" in `SeatManager` has a "Change prices" button.
+
+What changes by itself:
+
+- **A map to look at.** `SeatPicker` with `readOnly` has no empty basket beside an event that is on sale.
+- **The Season page.** A season that opens on its dates shows the season ticket first and every match under it. The map names
+  the matches picked, and "Change dates" goes back to them. Seats of one row say a price each, "2 × $864".
+- **The Control room.** On the whole map each section fills by the share that is sold. Search marks every seat that it finds.
+  On a phone the map has about half of the screen.
+
 ## Upgrading to 1.8.0
 
 It follows 1.7.19. No option or callback is removed, and there is nothing to change in your code.

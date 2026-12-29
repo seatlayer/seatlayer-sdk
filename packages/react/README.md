@@ -62,9 +62,10 @@ npm install @seatlayer/react
 Every release is in the [changelog](https://docs.seatlayer.io/changelog/). What to check in your own code, for every
 version, is in the [upgrade notes](https://github.com/seatlayer/seatlayer-sdk/blob/main/packages/react/UPGRADING.md).
 
-From 1.7.19 to 1.8.0 no option or callback is removed, and there is nothing to change in your code.
+From 1.8.0 to 1.9.0 no option or callback is removed. The upgrade notes name the few things to check in your own styles and
+tests.
 
-If your app also installs `@seatlayer/js` itself, move it to 1.8.0 as well.
+If your app also installs `@seatlayer/js` itself, move it to 1.9.0 as well.
 
 ## Quick start
 
@@ -137,6 +138,12 @@ address; it is read when the picker opens.
 left out, the floor plan decides.
 `loadingReveal` says how the map's seats arrive; `'viewport'` builds only those round
 the view, for a hall of tens of thousands of seats. Both are read when the picker opens.
+`customerPass` returns a pass from your server for the customer signed in on your
+page, so the order carries your member ID. On `SeatPicker`, `onMemberLogin` opens
+your own login for a members-only event. `adSignals` returns the browser's ad ids
+for your server events. All three are in 1.9.0 and newer; see
+[`@seatlayer/js`](https://www.npmjs.com/package/@seatlayer/js). Changing one does
+not rebuild the picker, which asks the current one.
 
 The picker opens on step 1, the package with its dates and prices. Pass
 `package="spl_half"` (the package's key) to open on that package instead of the

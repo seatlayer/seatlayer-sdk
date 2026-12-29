@@ -218,13 +218,14 @@ describe('SeatManager reactive props', () => {
     const onOpenOrder = vi.fn();
     const onOpenTrend = vi.fn();
     const onOpenDesigner = vi.fn();
+    const onOpenPrices = vi.fn();
     const arrivedFrom = { from: 'Performance', where: 'Stalls' };
     await act(async () => {
       root.render(createElement(SeatManager, {
         eventKey: 'ev_1', token: 'mse',
         kpis: false, timeZone: 'Europe/London', colourBy: 'channel',
         focusSection: 'stalls', focusSeat: 'A-1', focusCategory: 'vip', arrivedFrom,
-        onRoomStateChange, onOpenOrder, onOpenTrend, onOpenDesigner,
+        onRoomStateChange, onOpenOrder, onOpenTrend, onOpenDesigner, onOpenPrices,
       } as never));
     });
     const options = instances[0]!.options;
@@ -241,6 +242,8 @@ describe('SeatManager reactive props', () => {
     expect(onOpenTrend).toHaveBeenCalledWith({ kpi: 'sold' });
     (options.onOpenDesigner as () => void)();
     expect(onOpenDesigner).toHaveBeenCalled();
+    (options.onOpenPrices as () => void)();
+    expect(onOpenPrices).toHaveBeenCalled();
   });
 
   it('lights the host’s own seats through the handle (showObjects)', async () => {
@@ -261,6 +264,7 @@ describe('SeatManager reactive props', () => {
       root.render(createElement(SeatManager, { eventKey: 'ev_1', token: 'mse' }));
     });
     expect(instances[0]!.options.onOpenOrder).toBeUndefined();
+    expect(instances[0]!.options.onOpenPrices).toBeUndefined();
   });
 
   it('forwards the organisation name at mount', async () => {

@@ -232,6 +232,7 @@ describe('Angular SeatManager inputs', () => {
     const onOpenOrder = vi.fn();
     const onOpenTrend = vi.fn();
     const onOpenDesigner = vi.fn();
+    const onOpenPrices = vi.fn();
     const arrivedFrom = { from: 'Performance', where: 'Stalls' };
     mount({
       eventKey: 'ev_1', token: 'mse',
@@ -243,6 +244,7 @@ describe('Angular SeatManager inputs', () => {
       component.openOrder.subscribe(onOpenOrder);
       component.openTrend.subscribe(onOpenTrend);
       component.openDesigner.subscribe(onOpenDesigner);
+      component.openPrices.subscribe(onOpenPrices);
     });
     const options = instances[0]!.options;
     expect(options).toMatchObject({
@@ -258,6 +260,8 @@ describe('Angular SeatManager inputs', () => {
     expect(onOpenTrend).toHaveBeenCalledWith({ kpi: 'sold' });
     (options.onOpenDesigner as () => void)();
     expect(onOpenDesigner).toHaveBeenCalled();
+    (options.onOpenPrices as () => void)();
+    expect(onOpenPrices).toHaveBeenCalled();
   });
 
   it('turns every reporting callback into an @Output, emitted inside the zone', () => {
@@ -294,6 +298,7 @@ describe('Angular SeatManager inputs', () => {
     expect(instances[0]!.options.onOpenOrder).toBeUndefined();
     expect(instances[0]!.options.onOpenTrend).toBeUndefined();
     expect(instances[0]!.options.onOpenDesigner).toBeUndefined();
+    expect(instances[0]!.options.onOpenPrices).toBeUndefined();
   });
 
   it('runs the way back inside the zone, since it is host code', () => {
