@@ -212,13 +212,14 @@ describe('Vue SeatManager reactive props', () => {
     const onOpenOrder = vi.fn();
     const onOpenTrend = vi.fn();
     const onOpenDesigner = vi.fn();
+    const onOpenPrices = vi.fn();
     const arrivedFrom = { from: 'Performance', where: 'Stalls' };
     const view = await mount({
       eventKey: 'ev_1', token: 'mse',
       kpis: false, timeZone: 'Europe/London', colourBy: 'channel',
       focusSection: 'stalls', focusSeat: 'A-1', focusCategory: 'vip', arrivedFrom,
       // Vue's listener spelling: `@room-state-change` / `@open-order` / `@open-trend`.
-      onRoomStateChange, onOpenOrder, onOpenTrend, onOpenDesigner,
+      onRoomStateChange, onOpenOrder, onOpenTrend, onOpenDesigner, onOpenPrices,
     });
     const options = view.instance().options;
     expect(options).toMatchObject({
@@ -234,6 +235,8 @@ describe('Vue SeatManager reactive props', () => {
     expect(onOpenTrend).toHaveBeenCalledWith({ kpi: 'sold' });
     (options.onOpenDesigner as () => void)();
     expect(onOpenDesigner).toHaveBeenCalled();
+    (options.onOpenPrices as () => void)();
+    expect(onOpenPrices).toHaveBeenCalled();
   });
 
   it('turns every reporting callback into a Vue event', async () => {
@@ -267,6 +270,7 @@ describe('Vue SeatManager reactive props', () => {
   it('leaves onOpenOrder unset when the host has no orders page, so the room offers no dead link', async () => {
     const view = await mount({ eventKey: 'ev_1', token: 'mse' });
     expect(view.instance().options.onOpenOrder).toBeUndefined();
+    expect(view.instance().options.onOpenPrices).toBeUndefined();
     expect(view.instance().options.onOpenTrend).toBeUndefined();
   });
 

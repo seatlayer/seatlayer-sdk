@@ -229,6 +229,8 @@ export class SeatLayerSeatManagerComponent implements OnChanges {
   @Output() readonly openTrend: EventEmitter<SeatManagerOpenTrend> = new EventEmitter<SeatManagerOpenTrend>();
   /** Sections on a chart without any offers "Open the designer". Only offered when bound. */
   @Output() readonly openDesigner: EventEmitter<void> = new EventEmitter<void>();
+  /** Ticket types offers "Change prices", for your page with the event's prices. Only offered when bound. */
+  @Output() readonly openPrices: EventEmitter<void> = new EventEmitter<void>();
 
   @ViewChild('container', { static: true })
   private readonly container!: ElementRef<HTMLDivElement>;
@@ -431,6 +433,7 @@ export class SeatLayerSeatManagerComponent implements OnChanges {
         onOpenOrder: hasHandler(this.openOrder) ? (order) => emit(this.openOrder, order) : undefined,
         onOpenTrend: hasHandler(this.openTrend) ? (focus) => emit(this.openTrend, focus) : undefined,
         onOpenDesigner: hasHandler(this.openDesigner) ? () => emit(this.openDesigner, undefined) : undefined,
+        onOpenPrices: hasHandler(this.openPrices) ? () => emit(this.openPrices, undefined) : undefined,
         onTokenRefresh: this.tokenRefresh(),
         onReady: () => this.zone.run(() => this.ready.emit()),
         onTallies: (tallies) => emit(this.tallies, tallies),

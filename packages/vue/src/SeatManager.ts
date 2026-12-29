@@ -183,6 +183,8 @@ const seatManagerProps = {
   /** Open your trend view for a number. Only when given does the room link to it. */
   onOpenTrend: { type: Function as PropType<Opt<'onOpenTrend'>>, default: undefined },
   onOpenDesigner: { type: Function as PropType<Opt<'onOpenDesigner'>>, default: undefined },
+  /** Open your page with the event's prices. Only when given does Ticket types offer "Change prices". */
+  onOpenPrices: { type: Function as PropType<Opt<'onOpenPrices'>>, default: undefined },
 } as const;
 
 /**
@@ -365,6 +367,7 @@ export const SeatManager = defineComponent({
         // Left unset otherwise, so the room never offers a dead one.
         onOpenTrend: props.onOpenTrend ? (focus) => props.onOpenTrend?.(focus) : undefined,
         onOpenDesigner: props.onOpenDesigner ? () => props.onOpenDesigner?.() : undefined,
+        onOpenPrices: props.onOpenPrices ? () => props.onOpenPrices?.() : undefined,
         onOpenOrder: props.onOpenOrder ? (order) => props.onOpenOrder?.(order) : undefined,
         onTokenRefresh: tokenRefresh(),
         onReady,
