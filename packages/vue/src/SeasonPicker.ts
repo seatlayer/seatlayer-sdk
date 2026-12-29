@@ -99,6 +99,24 @@ export const SeasonPicker = defineComponent({
       type: [String, Object] as PropType<SeasonPickerOptions['buyerAccessToken']>,
       default: undefined,
     },
+    /**
+     * A pass of the customer signed in on your page, from your server
+     * (`@seatlayer/js` `customerPass`). Changing it does not rebuild the
+     * picker, which asks the current one.
+     */
+    customerPass: {
+      type: Function as PropType<SeasonPickerOptions['customerPass']>,
+      default: undefined,
+    },
+    /**
+     * The browser's ad ids, for your server events (`@seatlayer/js`
+     * `adSignals`). Asked as a payment starts, so changing it does not rebuild
+     * the picker.
+     */
+    adSignals: {
+      type: Function as PropType<SeasonPickerOptions['adSignals']>,
+      default: undefined,
+    },
     initialOperationId: { type: String, default: undefined },
     /**
      * Release, on unmount, a hold the buyer left unfinished (`@seatlayer/js`
@@ -208,6 +226,8 @@ export const SeasonPicker = defineComponent({
         buyerName: props.buyerName,
         buyerAccessTokenProvider: props.buyerAccessTokenProvider,
         buyerAccessToken: props.buyerAccessToken,
+        customerPass: props.customerPass && (async () => props.customerPass?.()),
+        adSignals: props.adSignals && (() => props.adSignals?.()),
         initialOperationId: props.initialOperationId,
         package: props.package,
         openOn: props.openOn,

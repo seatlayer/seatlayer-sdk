@@ -169,6 +169,11 @@ address; it is read when the picker opens.
 left out, the floor plan decides.
 `loadingReveal` says how the map's seats arrive; `'viewport'` builds only those round
 the view, for a hall of tens of thousands of seats. Both are read when the picker opens.
+`:customer-pass` returns a pass from your server for the customer signed in on your
+page, so the order carries your member ID, and `:ad-signals` the browser's ad ids
+for your server events. Both are in 1.9.0 and newer; see
+[`@seatlayer/js`](https://www.npmjs.com/package/@seatlayer/js). Changing one does
+not rebuild the picker, which asks the current one.
 
 The picker opens on step 1, the package with its dates and prices. Pass
 `package="spl_half"` (the package's key) to open on that package instead of the

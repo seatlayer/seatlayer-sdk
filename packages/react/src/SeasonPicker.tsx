@@ -169,6 +169,9 @@ export const SeasonPicker = forwardRef<SeasonPickerHandle, SeasonPickerProps>(
         buyerAccessTokenProvider: options.buyerAccessTokenProvider
           ? (context) => latest.current.buyerAccessTokenProvider!(context)
           : undefined,
+        // Asked at the payment, long after construction: whoever is signed in by then.
+        ...(options.customerPass ? { customerPass: async () => latest.current.customerPass?.() } : {}),
+        ...(options.adSignals ? { adSignals: () => latest.current.adSignals?.() } : {}),
         onHold: (handoff) => latest.current.onHold?.(handoff),
         onHoldChange: (handoff) => latest.current.onHoldChange?.(handoff),
         onContinue: (handoff) => latest.current.onContinue?.(handoff),

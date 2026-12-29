@@ -62,6 +62,19 @@ export class SeatLayerSeasonPickerComponent implements OnChanges {
   /** One-time Season browser bearer. */
   @Input() buyerAccessToken?: SeasonPickerOptions['buyerAccessToken'];
 
+  /**
+   * A pass of the customer signed in on your page, from your server
+   * (`@seatlayer/js` `customerPass`). Not in REBUILD_INPUTS: the picker asks
+   * the current one.
+   */
+  @Input() customerPass?: SeasonPickerOptions['customerPass'];
+
+  /**
+   * The browser's ad ids, for your server events (`@seatlayer/js`
+   * `adSignals`). Not in REBUILD_INPUTS: asked as a payment starts.
+   */
+  @Input() adSignals?: SeasonPickerOptions['adSignals'];
+
   /** Operation restored after an uncertain create response. */
   @Input() initialOperationId?: string;
 
@@ -288,6 +301,8 @@ export class SeatLayerSeasonPickerComponent implements OnChanges {
         buyerName: this.buyerName,
         buyerAccessTokenProvider: this.buyerAccessTokenProvider,
         buyerAccessToken: this.buyerAccessToken,
+        customerPass: this.customerPass && (async () => this.customerPass?.()),
+        adSignals: this.adSignals && (() => this.adSignals?.()),
         initialOperationId: this.initialOperationId,
         package: this.package,
         openOn: this.openOn,
