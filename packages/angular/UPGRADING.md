@@ -4,6 +4,18 @@ What to check in your own code, what is new and what changes by itself, for ever
 first. Coming from an older version, read each part above it. The [changelog](https://docs.seatlayer.io/changelog/)
 has every release of SeatLayer.
 
+## Upgrading to 1.10.1
+
+It follows 1.10.0. Nothing is new or removed, and there is nothing to change in your code.
+
+What changes by itself:
+
+- **The Control room names a seat by its row as the map shows it.** Where your chart gives a row a display name, the seat's
+  card, the live list and the messages say "Row E, seat 10", not the row's stored code. What your code receives stays the
+  same, with the seat's code.
+- **The season page.** Dates and prices shows the names of the price groups from the first second, and the payment card keeps
+  the dates in order when one moves.
+
 ## Upgrading to 1.10.0
 
 It follows 1.9.0. No option or callback is removed. Check these in your own code:
