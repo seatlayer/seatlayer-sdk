@@ -58,10 +58,10 @@ The component is **standalone**: import it directly, no NgModule needed.
 Every release is in the [changelog](https://docs.seatlayer.io/changelog/). What to check in your own code, for every
 version, is in the [upgrade notes](https://github.com/seatlayer/seatlayer-sdk/blob/main/packages/angular/UPGRADING.md).
 
-From 1.9.0 to 1.10.0 no option or callback is removed. The upgrade notes name the few things to check in your own styles and
+From 1.9.0 to 1.10.1 no option or callback is removed. The upgrade notes name the few things to check in your own styles and
 tests.
 
-If your app also installs `@seatlayer/js` itself, move it to 1.10.0 as well.
+If your app also installs `@seatlayer/js` itself, move it to 1.10.1 as well.
 
 ## Quick start
 
