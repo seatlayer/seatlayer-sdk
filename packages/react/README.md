@@ -13,7 +13,7 @@ their seats and hold them, and your own checkout takes the payment.
 [React example](https://github.com/seatlayer/seatlayer-react-example) ·
 [Next.js example](https://github.com/seatlayer/seatlayer-nextjs-example)
 
-![React seat picker with a theatre seat map, ticket prices and a button that finds the best seats together](https://raw.githubusercontent.com/seatlayer/seatlayer-sdk/main/docs/media/react-seat-map.jpg)
+![React seat map of a theatre in 3D on a computer, and on a phone the card of one seat with the view from it](https://raw.githubusercontent.com/seatlayer/seatlayer-sdk/main/docs/media/react-seat-map.jpg)
 
 ## Install
 
