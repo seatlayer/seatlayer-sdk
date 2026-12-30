@@ -4,6 +4,20 @@ What to check in your own code, what is new and what changes by itself, for ever
 first. Coming from an older version, read each part above it. The [changelog](https://docs.seatlayer.io/changelog/)
 has every release of SeatLayer.
 
+## Upgrading to 1.11.0
+
+It follows 1.10.1. No option or callback is new or removed, and there is nothing to change in your code.
+
+What changes by itself:
+
+- **Analytics shows which parts of the hall buyers look at.** The map remembers which sections, tables, booths and standing
+  areas a buyer opened or picked at, and in a hall without sections the rows. It sends their ids once, when the buyer leaves
+  the page: nothing about the buyer, no times. Nothing is sent with `telemetry: false`, on a local address, or where the
+  browser asks not to be tracked.
+- **"Powered by SeatLayer".** A map that sells with SeatLayer's own checkout can show this small line in its corner. You turn
+  it off in Settings, Brand, free. A map with your own checkout never shows it.
+- **Your own copy of the CDN folder** has two new files. Copy the whole version folder, as always.
+
 ## Upgrading to 1.10.1
 
 It follows 1.10.0. Nothing is new or removed, and there is nothing to change in your code.
