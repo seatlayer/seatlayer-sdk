@@ -1,7 +1,7 @@
 {
   "name": "@seatlayer/react",
   "version": "1.11.0",
-  "description": "SeatLayer's official React seating chart and seat map SDK: live availability, seat selection, temporary holds, and a typed TypeScript API for ticketing apps.",
+  "description": "React seat map and seat picker for ticketing apps: live availability, seat holds, best seats and 3D seat views. TypeScript, works with Next.js.",
   "license": "MIT",
   "author": {
     "name": "SeatLayer",
@@ -68,6 +68,10 @@
   ],
   "sideEffects": false,
   "keywords": [
+    "react-seat-map",
+    "react-seat-picker",
+    "react-seating-chart",
+    "nextjs",
     "seat map",
     "seating chart",
     "seat-map",
